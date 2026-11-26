@@ -1,0 +1,4 @@
+-r requirements.txt
+# Optional CPU NLP stack. First model load downloads approximately 261 MB of weights.
+transformers>=4.45,<5.0
+torch>=2.4,<3.0

@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>Threat Netra — IoC Indicator 194.26.29.112 Forensics</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}
+::-webkit-scrollbar{display:none;}
+</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface": "#faf8ff",
+          "background": "#faf8ff",
+          "inverse-on-surface": "#eef0ff",
+          "on-secondary-container": "#600037",
+          "surface-container-low": "#f2f3ff",
+          "surface-tint": "#732ee4",
+          "tertiary-container": "#006d9c",
+          "on-primary-container": "#ede0ff",
+          "secondary-container": "#fd56a7",
+          "tertiary-fixed": "#c9e6ff",
+          "error": "#ba1a1a",
+          "on-tertiary-fixed": "#001e2f",
+          "primary-fixed-dim": "#d2bbff",
+          "on-secondary-fixed-variant": "#8c0053",
+          "surface-dim": "#d2d9f4",
+          "outline-variant": "#ccc3d8",
+          "surface-container-lowest": "#ffffff",
+          "surface-variant": "#dae2fd",
+          "surface-container": "#eaedff",
+          "surface-container-highest": "#dae2fd",
+          "outline": "#7b7487",
+          "primary-fixed": "#eaddff",
+          "on-tertiary-fixed-variant": "#004c6e",
+          "on-error": "#ffffff",
+          "secondary-fixed": "#ffd9e4",
+          "on-tertiary-container": "#cfe9ff",
+          "tertiary": "#005479",
+          "tertiary-fixed-dim": "#89ceff",
+          "on-secondary": "#ffffff",
+          "inverse-primary": "#d2bbff",
+          "error-container": "#ffdad6",
+          "primary": "#630ed4",
+          "on-error-container": "#93000a",
+          "secondary": "#b4136d",
+          "surface-bright": "#faf8ff",
+          "on-background": "#131b2e",
+          "on-primary-fixed-variant": "#5a00c6",
+          "secondary-fixed-dim": "#ffb0cd",
+          "on-surface-variant": "#4a4455",
+          "on-tertiary": "#ffffff",
+          "surface-container-high": "#e2e7ff",
+          "on-secondary-fixed": "#3e0022",
+          "on-primary-fixed": "#25005a",
+          "inverse-surface": "#283044",
+          "primary-container": "#7c3aed",
+          "on-surface": "#131b2e",
+          "on-primary": "#ffffff"
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        spacing: {
+          "space-xs": "0.25rem",
+          "margin-tablet": "2rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "gutter": "1.25rem",
+          "space-xl": "2.5rem",
+          "margin": "1rem",
+          "gutter-desktop": "1.5rem",
+          "margin-desktop": "2.5rem"
+        },
+        fontFamily: {
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "headline-xl-mobile": ["Plus Jakarta Sans"],
+          "label-md": ["JetBrains Mono"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "label-sm": ["JetBrains Mono"],
+          "body-md": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "headline-lg-mobile": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "label-lg": ["JetBrains Mono"],
+          "headline-sm": ["Plus Jakarta Sans"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+.glow-card { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid rgba(226, 232, 240, 0.9); }
+.dark .glow-card { border-color: rgba(255, 255, 255, 0.08) !important; background: rgba(22, 27, 46, 0.75) !important; }
+.glow-card:hover { border-color: rgba(124, 58, 237, 0.45) !important; box-shadow: 0 10px 30px -4px rgba(124, 58, 237, 0.15), 0 4px 12px -2px rgba(244, 114, 182, 0.1) !important; transform: translateY(-2px); }
+.spotlight-card { position: relative; overflow: hidden; }
+.spotlight-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1); background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(124, 58, 237, 0.10), rgba(244, 114, 182, 0.06) 40%, transparent 75%); z-index: 1; border-radius: inherit; }
+.spotlight-card:hover::before { opacity: 1; }
+
+/* Kawaii Cyber Floating Animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(-4deg); }
+}
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.85); }
+  50% { opacity: 0.9; transform: scale(1.15); }
+}
+@keyframes heartDrift {
+  0% { transform: translateY(0) scale(0.9); opacity: 0.3; }
+  50% { transform: translateY(-25px) scale(1.05); opacity: 0.75; }
+  100% { transform: translateY(-50px) scale(0.9); opacity: 0.15; }
+}
+.animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+.animate-float-rev { animation: floatReverse 7.5s ease-in-out infinite; }
+.animate-sparkle { animation: sparkleTwinkle 3s ease-in-out infinite; }
+.animate-heart-drift { animation: heartDrift 9s ease-in-out infinite alternate; }
+
+/* Mascot cheer bounce */
+@keyframes cuteBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-8px) scale(1.08); }
+  60% { transform: translateY(2px) scale(0.96); }
+}
+.mascot-btn:hover .mascot-avatar { animation: cuteBounce 0.5s ease-in-out infinite; }
+
+/* Particle Burst Toast */
+.burst-active {
+  animation: burstPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes burstPop {
+  0% { transform: scale(0.7) translateY(0); opacity: 0; }
+  50% { transform: scale(1.1) translateY(-12px); opacity: 1; }
+  100% { transform: scale(1) translateY(-18px); opacity: 0; }
+}
+</style>
+  <link rel="stylesheet" href="/assets/content-cleanup.css">
+</head>
+<body class="bg-[#f8fafc] dark:bg-[#0c1021] font-body-md text-slate-800 dark:text-slate-100 antialiased selection:bg-purple-200 selection:text-purple-900 transition-colors duration-300">
+<svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<!-- Interactive Cheerful Cyber Stardust & Ambient Background Animations -->
+<div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+<!-- Glowing gradient orbs -->
+<div class="absolute -top-32 -left-20 w-[600px] h-[600px] rounded-full bg-purple-300/30 dark:bg-purple-900/25 blur-3xl animate-pulse" style="animation-duration: 9s;"></div>
+<div class="absolute top-1/4 -right-24 w-[650px] h-[650px] rounded-full bg-pink-200/35 dark:bg-pink-900/20 blur-3xl animate-pulse" style="animation-duration: 11s; animation-delay: 2s;"></div>
+<div class="absolute -bottom-24 left-1/4 w-[550px] h-[550px] rounded-full bg-sky-200/35 dark:bg-sky-900/25 blur-3xl animate-pulse" style="animation-duration: 13s; animation-delay: 4s;"></div>
+<div class="absolute top-2/3 right-1/3 w-[400px] h-[400px] rounded-full bg-violet-200/25 dark:bg-violet-900/20 blur-3xl"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-white/40 via-purple-50/20 to-white/60 dark:from-transparent dark:via-purple-950/20 dark:to-transparent"></div>
+<!-- Cute Cyber Hearts & Twinkling Sparkles -->
+<div class="absolute top-24 left-[10%] text-pink-400/50 dark:text-pink-300/40 animate-heart-drift text-2xl select-none">💖</div>
+<div class="absolute top-48 right-[12%] text-purple-400/45 dark:text-purple-300/35 animate-sparkle text-xl select-none" style="animation-delay: 1.2s;">✨</div>
+<div class="absolute top-1/2 left-[5%] text-sky-400/40 dark:text-sky-300/30 animate-sparkle text-lg select-none" style="animation-delay: 0.6s;">⭐</div>
+<div class="absolute bottom-40 right-[7%] text-pink-400/45 dark:text-pink-300/35 animate-heart-drift text-xl select-none" style="animation-delay: 3s;">🌸</div>
+<div class="absolute bottom-20 left-[20%] text-violet-400/40 dark:text-violet-300/30 animate-sparkle text-base select-none" style="animation-delay: 2.1s;">✨</div>
+<div class="absolute top-1/3 right-[28%] text-fuchsia-400/35 dark:text-fuchsia-300/25 animate-float-slow text-sm select-none">💫</div>
+<!-- Soft Constellation Grid overlay -->
+<div class="absolute inset-0 bg-[radial-gradient(rgba(192,132,252,0.12)_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(216,180,254,0.08)_1px,transparent_1px)] [background-size:24px_24px]"></div>
+</div>
+<!-- Floating Navigation Dock with Theme Toggle -->
+<header class="fixed top-0 left-0 right-0 z-50 px-space-md py-space-sm">
+<div class="h-20 w-full max-w-[1600px] mx-auto px-space-lg bg-white/90 dark:bg-[#13192e]/90 backdrop-blur-2xl rounded-2xl border border-slate-200/90 dark:border-purple-500/20 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] flex items-center justify-between gap-space-md transition-colors duration-300">
+<div class="flex items-center gap-space-lg shrink-0">
+<div class="flex items-center gap-space-sm group cursor-pointer">
+<div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200/60 dark:border-purple-500/40 flex items-center justify-center shadow-sm shadow-purple-500/10 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-primary dark:text-purple-300 text-[24px]">security</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-slate-900 dark:text-white tracking-tight font-extrabold">Threat Netra</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-pink-50 dark:bg-pink-950/60 text-pink-700 dark:text-pink-300 border border-pink-200/70 dark:border-pink-800 tracking-wider uppercase">v2.4</span>
+</div>
+<span class="font-label-sm text-label-sm text-pink-600 dark:text-pink-400 font-semibold flex items-center gap-1">
+  by Ctrl Cuties <span class="text-xs">🐾</span>
+</span>
+</div>
+</div>
+<nav class="hidden xl:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 transition-colors" data-path="overview" href="../dashboard/code.html">Overview</a>
+<a aria-current="page" class="px-space-md py-1.5 rounded-lg bg-primary text-white font-label-md text-label-md font-semibold shadow-sm shadow-purple-600/30 transition-colors" data-path="threat-explorer" href="../explorer/code.html">Threat Explorer</a>
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 transition-colors" data-path="threat-graph" href="../graph/code.html">Threat Graph</a>
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 transition-colors" data-path="potential-clusters" href="../clusters/code.html">Potential Clusters</a>
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 transition-colors" data-path="ai-reports" href="../reports/code.html">AI Reports</a>
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 transition-colors" data-path="feed-monitor" href="../feed-monitor/code.html">Feed Monitor</a>
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 transition-colors" data-path="settings" href="../settings/code.html">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<!-- Telemetry Status -->
+<div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="font-label-sm text-label-sm text-emerald-700 dark:text-emerald-400 font-semibold">Demo Content • Not Live</span>
+</div>
+<!-- Dedicated Segmented Dark & Light Mode Theme Switcher Pill -->
+<div class="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/90 dark:border-purple-500/30 shadow-inner">
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-white dark:bg-transparent text-purple-700 dark:text-slate-400 shadow-sm dark:shadow-none hover:text-purple-600 dark:hover:text-slate-200" id="theme-btn-light" onclick="setTheme('light')" title="Switch to Light Theme">
+<span class="text-amber-500">☀️</span>
+<span class="hidden sm:inline font-mono">Light</span>
+</button>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-transparent dark:bg-purple-600/90 text-slate-600 dark:text-white shadow-none dark:shadow-sm hover:text-purple-600 dark:hover:text-white" id="theme-btn-dark" onclick="setTheme('dark')" title="Switch to Dark Theme">
+<span class="text-purple-300">🌙</span>
+<span class="hidden sm:inline font-mono">Dark</span>
+</button>
+</div>
+<!-- Audio toggle -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-pink-300 text-pink-600 dark:text-pink-400 hover:text-pink-700 transition-all font-label-sm text-label-sm shadow-sm" onclick="celebrateCheer('Audio Synced', '🎵 Sound fx chirping live!')" type="button">
+<span class="material-symbols-outlined text-[16px]">volume_up</span>
+<span class="hidden sm:inline font-bold">Audio: ON</span>
+</button>
+<!-- Voice HUD -->
+<button class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-md shadow-purple-600/25 transition-all" onclick="celebrateCheer('Netra Voice Active', '🎙️ Ready for audio commands!')" type="button">
+<span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+<span class="font-label-sm text-label-sm font-bold">Voice HUD</span>
+<span class="hidden lg:inline text-[10px] uppercase font-bold opacity-90 pl-1 font-mono">Netra, scan</span>
+</button>
+<div class="h-6 w-[1px] bg-slate-200 dark:bg-slate-700 mx-0.5 hidden sm:block"></div>
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center ring-2 ring-purple-100 dark:ring-purple-900 shadow-sm">
+<span class="material-symbols-outlined text-white text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<div role="status" id="demo-content-notice" aria-label="Demo content notice" style="position:fixed;right:16px;top:88px;z-index:49;padding:6px 10px;border:1px solid #f59e0b;border-radius:9999px;background:rgba(255,251,235,.97);color:#92400e;font:600 11px/1.2 ui-monospace,monospace;box-shadow:0 2px 8px rgba(15,23,42,.08)">DEMO DATA · Illustrative only · Not live intelligence</div>
+<main class="w-full pt-20 bg-transparent min-h-[calc(100vh-140px)] relative z-10">
+<div class="flex flex-col w-full">
+<div class="relative w-full max-w-[1600px] mx-auto px-space-md lg:px-space-xl pt-4 pb-20">
+<!-- Forensic Breadcrumb & Telemetry Clearance Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+<div class="flex items-center gap-2">
+<a class="font-label-md text-label-md text-slate-500 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px]">travel_explore</span>
+  Threat Explorer
+</a>
+<span class="text-slate-400 dark:text-slate-600 font-label-sm">/</span>
+<span class="font-label-md text-label-md text-slate-500 dark:text-slate-400">IoC Database</span>
+<span class="text-slate-400 dark:text-slate-600 font-label-sm">/</span>
+<span class="font-label-md text-label-md text-purple-700 dark:text-purple-300 font-bold px-2 py-0.5 rounded bg-purple-50 dark:bg-purple-950/60 border border-purple-200/80 dark:border-purple-700 tracking-wider font-mono">194.26.29.112</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-950/50 border border-pink-200 dark:border-pink-800 text-pink-700 dark:text-pink-300 font-label-sm text-label-sm shadow-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-pink-500 animate-pulse"></span>
+  TLP:AMBER+STRICT
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sky-700 dark:text-sky-300 font-label-sm text-label-sm font-mono shadow-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">nest_clock_farsight_analog</span>
+  TTL: 03:42:19 REMAINING
+</span>
+</div>
+</div>
+<!-- Interactive Cute Mascot Squad Banner Bar -->
+<div class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-purple-100/70 via-pink-100/60 to-sky-100/70 dark:from-purple-950/50 dark:via-pink-950/40 dark:to-slate-900/60 border border-purple-200/80 dark:border-purple-500/30 backdrop-blur-xl shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-pink-500/20 text-lg">
+      🐾
+    </div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline-sm text-sm md:text-base font-extrabold text-slate-900 dark:text-white">Ctrl Cuties Squad on Duty</h4>
+<span class="px-2 py-0.5 rounded-full bg-pink-200/70 dark:bg-pink-900/80 text-pink-800 dark:text-pink-200 text-[10px] font-mono font-bold tracking-wider">TAP SQUAD FOR CHEERS &amp; XP</span>
+</div>
+<p class="text-xs text-slate-600 dark:text-slate-300">Your autonomous guardian cuties are auditing 194.26.29.112 packet trails in real-time!</p>
+</div>
+</div>
+<!-- Mascot squad buttons with sound/burst interactions -->
+<div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+<!-- Bit-Kitty -->
+<button class="mascot-btn group flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-purple-200 dark:border-purple-700/60 hover:border-purple-400 hover:shadow-md transition-all active:scale-95" onclick="mascotCheer('Bit-Kitty', '🐾 Purr! Threat footprint verified at 99.4%! Great job detective! +50 XP', '🐱')" title="Click Bit-Kitty">
+<span class="mascot-avatar text-lg select-none">🐱</span>
+<div class="text-left">
+<span class="block text-[11px] font-bold text-slate-800 dark:text-white font-mono leading-none">Bit-Kitty</span>
+<span class="text-[9px] text-purple-600 dark:text-purple-300 font-semibold">Triage Leader</span>
+</div>
+</button>
+<!-- Aegis-Chan -->
+<button class="mascot-btn group flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-pink-200 dark:border-pink-700/60 hover:border-pink-400 hover:shadow-md transition-all active:scale-95" onclick="mascotCheer('Aegis-Chan', '🛡️ Aegis Shield Locked! Firewall drop rule ready to deploy! +75 XP', '🛡️')" title="Click Aegis-Chan">
+<span class="mascot-avatar text-lg select-none">🛡️</span>
+<div class="text-left">
+<span class="block text-[11px] font-bold text-slate-800 dark:text-white font-mono leading-none">Aegis-Chan</span>
+<span class="text-[9px] text-pink-600 dark:text-pink-300 font-semibold">Containment</span>
+</div>
+</button>
+<!-- Byte-Bug -->
+<button class="mascot-btn group flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-amber-200 dark:border-amber-700/60 hover:border-amber-400 hover:shadow-md transition-all active:scale-95" onclick="mascotCheer('Byte-Bug', '🐞 Nibbling malicious JARM fingerprints... Payload quarantined! +60 XP', '🐞')" title="Click Byte-Bug">
+<span class="mascot-avatar text-lg select-none">🐞</span>
+<div class="text-left">
+<span class="block text-[11px] font-bold text-slate-800 dark:text-white font-mono leading-none">Byte-Bug</span>
+<span class="text-[9px] text-amber-600 dark:text-amber-300 font-semibold">Packet Sniffer</span>
+</div>
+</button>
+<!-- Cookie-Key -->
+<button class="mascot-btn group flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-sky-200 dark:border-sky-700/60 hover:border-sky-400 hover:shadow-md transition-all active:scale-95" onclick="mascotCheer('Cookie-Key', '🍪 Sweet encryption cracked! JA3 signature mapped to APT29 relay! +80 XP', '🍪')" title="Click Cookie-Key">
+<span class="mascot-avatar text-lg select-none">🍪</span>
+<div class="text-left">
+<span class="block text-[11px] font-bold text-slate-800 dark:text-white font-mono leading-none">Cookie-Key</span>
+<span class="text-[9px] text-sky-600 dark:text-sky-300 font-semibold">Crypto Warden</span>
+</div>
+</button>
+<!-- Ping-Penguin -->
+<button class="mascot-btn group flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-teal-200 dark:border-teal-700/60 hover:border-teal-400 hover:shadow-md transition-all active:scale-95" onclick="mascotCheer('Ping-Penguin', '🐧 Waddle waddle! DE-CIX route pinned to Frankfurt at 18.4ms! +65 XP', '🐧')" title="Click Ping-Penguin">
+<span class="mascot-avatar text-lg select-none">🐧</span>
+<div class="text-left">
+<span class="block text-[11px] font-bold text-slate-800 dark:text-white font-mono leading-none">Ping-Penguin</span>
+<span class="text-[9px] text-teal-600 dark:text-teal-300 font-semibold">Topo Radar</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Indicator Identity Header Card -->
+<div class="relative bg-white/90 dark:bg-[#151a33]/90 backdrop-blur-2xl rounded-2xl p-6 lg:p-8 shadow-sm border border-purple-100/90 dark:border-purple-500/20 mb-8 overflow-hidden glow-card spotlight-card transition-colors duration-300">
+<div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-pink-100/40 via-purple-50/30 to-transparent dark:from-pink-900/20 dark:via-purple-900/10 pointer-events-none rounded-bl-full"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+<div class="flex flex-col gap-3">
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800 text-sky-700 dark:text-sky-300 font-label-sm text-label-sm font-mono tracking-widest uppercase font-semibold">
+  IPv4 • Host Indicator
+</span>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-label-md text-label-md font-bold shadow-xs">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span class="tracking-tight">CRITICAL 9.8 / 10.0</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-label-sm text-label-sm font-medium">
+  Confidence: 99.4%
+</span>
+</div>
+<div class="flex items-center gap-3 flex-wrap">
+<h1 class="font-headline-xl text-headline-xl text-slate-900 dark:text-white tracking-tight font-mono font-extrabold select-all">
+  194.26.29.112
+</h1>
+<button class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-purple-300 text-purple-600 dark:text-purple-400 transition-all hover:scale-105 active:scale-95 shadow-sm" onclick="navigator.clipboard.writeText('194.26.29.112'); celebrateCheer('Copied! 📋', '194.26.29.112 indicator copied to clipboard')" title="Copy Indicator hash/IP">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-pink-50 dark:bg-pink-950/60 border border-pink-200 dark:border-pink-800 text-pink-700 dark:text-pink-300 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">radar</span>
+  ACTIVE BEACONING DETECTED
+</span>
+</div>
+<div class="flex flex-wrap items-center gap-y-2 gap-x-6 text-slate-600 dark:text-slate-300 pt-1 font-body-md text-body-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-pink-600 dark:text-pink-400 text-[20px]">coronavirus</span>
+<span class="text-slate-900 dark:text-slate-200 font-semibold">Attribution:</span>
+<span class="text-purple-700 dark:text-purple-400 font-bold">Midnight Blizzard (APT29)</span>
+<span class="text-slate-300 dark:text-slate-600">/</span>
+<span class="text-pink-600 dark:text-pink-400 font-semibold">VelvetPhantom C2 Master</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sky-600 dark:text-sky-400 text-[20px]">hub</span>
+<span>AS24940 Hetzner Online GmbH</span>
+<span class="text-slate-300 dark:text-slate-600">•</span>
+<span class="flex items-center gap-1 text-slate-800 dark:text-slate-200 font-medium">
+<span class="material-symbols-outlined text-[16px] text-sky-600 dark:text-sky-400">location_on</span>
+  Frankfurt am Main, Germany (DE)
+</span>
+</div>
+</div>
+</div>
+<!-- Containment Action Command Stack -->
+<div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 min-w-[280px]">
+<button class="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-rose-500 via-pink-600 to-purple-600 text-white font-label-lg text-label-lg font-bold shadow-md shadow-pink-500/25 hover:brightness-105 active:scale-98 transition-all" onclick="celebrateCheer('Firewall Dropped! 🛡️', 'Host 194.26.29.112 blocked across perimeter firewalls! +200 XP')">
+<span class="material-symbols-outlined text-[20px]">block</span>
+  Execute Firewall Drop
+</button>
+<div class="grid grid-cols-2 gap-2">
+<button class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-purple-300 text-slate-800 dark:text-slate-200 hover:text-purple-700 dark:hover:text-purple-300 font-label-md text-label-md transition-colors shadow-xs" onclick="celebrateCheer('DNS Sinkholed 🌀', 'DNS requests redirected to sinkhole honey-collector! +80 XP')">
+<span class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[18px]">alt_route</span>
+  Sinkhole DNS
+</button>
+<button class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-300 text-slate-800 dark:text-slate-200 hover:text-sky-700 dark:hover:text-sky-300 font-label-md text-label-md transition-colors shadow-xs" onclick="celebrateCheer('Linked to Incident #C-881 📁', 'Correlated with active APT29 investigation dossier! +50 XP')">
+<span class="material-symbols-outlined text-sky-600 dark:text-sky-400 text-[18px]">folder_supervised</span>
+  Link #C-881
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 font-label-sm text-label-sm">
+<button class="text-slate-600 dark:text-slate-300 hover:text-purple-700 dark:hover:text-purple-400 transition-colors flex items-center gap-1 font-medium" onclick="celebrateCheer('STIX 2.1 Exported 📦', 'STIX threat bundle package compiled and saved')">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+  Export STIX 2.1
+</button>
+<span class="text-slate-300 dark:text-slate-600">•</span>
+<button class="text-pink-600 dark:text-pink-400 font-bold hover:underline flex items-center gap-1" onclick="celebrateCheer('EDR Hunting Initiated 🎯', 'Fleet-wide EDR hunt triggered across 3,420 endpoints! +150 XP')">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+  Hunt EDR (+150 XP)
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Heuristic Threat Weight Score Matrix -->
+<div class="mb-8">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[22px]">analytics</span>
+<h2 class="font-headline-md text-headline-md text-slate-900 dark:text-white font-extrabold">Heuristic Assessment Matrix</h2>
+<span class="text-slate-400 dark:text-slate-500 text-[13px] font-mono ml-2 hidden sm:inline">SHA-WEIGHT-ENGINE-V4</span>
+</div>
+<span class="font-label-sm text-label-sm text-pink-600 dark:text-pink-400 tracking-widest uppercase font-bold flex items-center gap-1">
+<span class="text-xs">✨</span> 4-Point Correlated Consensus
+</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Factor 1 -->
+<div class="p-5 rounded-2xl bg-white/90 dark:bg-[#151a33]/90 backdrop-blur-xl shadow-sm border border-purple-100/80 dark:border-purple-500/20 relative overflow-hidden group glow-card spotlight-card">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-slate-600 dark:text-slate-300 font-medium">Sensor Consensus</span>
+<span class="font-mono font-bold text-headline-sm text-rose-600 dark:text-rose-400">98%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden mb-3 border border-slate-200/60 dark:border-slate-700">
+<div class="bg-gradient-to-r from-pink-500 to-rose-600 h-full rounded-full transition-all duration-700" style="width: 98%"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-slate-500 dark:text-slate-400">
+<span class="flex items-center gap-1 text-rose-600 dark:text-rose-400 font-semibold">
+<span class="material-symbols-outlined text-[14px]">crisis_alert</span>
+  42 / 43 Nodes Hit
+</span>
+<span class="font-mono text-xs font-medium">High Confidence</span>
+</div>
+</div>
+<!-- Factor 2 -->
+<div class="p-5 rounded-2xl bg-white/90 dark:bg-[#151a33]/90 backdrop-blur-xl shadow-sm border border-purple-100/80 dark:border-purple-500/20 relative overflow-hidden group glow-card spotlight-card">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-slate-600 dark:text-slate-300 font-medium">TLS / JARM Fingerprint</span>
+<span class="font-mono font-bold text-headline-sm text-pink-600 dark:text-pink-400">94%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden mb-3 border border-slate-200/60 dark:border-slate-700">
+<div class="bg-gradient-to-r from-purple-600 to-pink-500 h-full rounded-full transition-all duration-700" style="width: 94%"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-slate-500 dark:text-slate-400">
+<span class="flex items-center gap-1 text-purple-700 dark:text-purple-300 font-semibold">
+<span class="material-symbols-outlined text-[14px]">fingerprint</span>
+  Match: 27d27d...8514
+</span>
+<span class="font-mono text-xs font-medium">Cobalt/Sliver</span>
+</div>
+</div>
+<!-- Factor 3 -->
+<div class="p-5 rounded-2xl bg-white/90 dark:bg-[#151a33]/90 backdrop-blur-xl shadow-sm border border-purple-100/80 dark:border-purple-500/20 relative overflow-hidden group glow-card spotlight-card">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-slate-600 dark:text-slate-300 font-medium">Fast-Flux Mutation Rate</span>
+<span class="font-mono font-bold text-headline-sm text-sky-600 dark:text-sky-400">92%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden mb-3 border border-slate-200/60 dark:border-slate-700">
+<div class="bg-gradient-to-r from-sky-400 to-sky-600 h-full rounded-full transition-all duration-700" style="width: 92%"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-slate-500 dark:text-slate-400">
+<span class="flex items-center gap-1 text-sky-700 dark:text-sky-300 font-semibold">
+<span class="material-symbols-outlined text-[14px]">cyclone</span>
+  14 Ephemeral Subdomains
+</span>
+<span class="font-mono text-xs font-medium">TTL &lt; 60s</span>
+</div>
+</div>
+<!-- Factor 4 -->
+<div class="p-5 rounded-2xl bg-white/90 dark:bg-[#151a33]/90 backdrop-blur-xl shadow-sm border border-purple-100/80 dark:border-purple-500/20 relative overflow-hidden group glow-card spotlight-card">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-slate-600 dark:text-slate-300 font-medium">Reverse Proxy Tunneling</span>
+<span class="font-mono font-bold text-headline-sm text-purple-700 dark:text-purple-300">89%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden mb-3 border border-slate-200/60 dark:border-slate-700">
+<div class="bg-gradient-to-r from-purple-500 to-purple-700 h-full rounded-full transition-all duration-700" style="width: 89%"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-slate-500 dark:text-slate-400">
+<span class="flex items-center gap-1 text-slate-800 dark:text-slate-200 font-semibold">
+<span class="material-symbols-outlined text-[14px] text-purple-600 dark:text-purple-400">cloud_sync</span>
+  High Shannon Entropy C2
+</span>
+<span class="font-mono text-xs font-medium">AWS S3 Relayed</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Deep Forensics Two-Column Canvas -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- LEFT COLUMN: Physical & Network Layer Forensics (7 cols) -->
+<div class="xl:col-span-7 flex flex-col gap-6">
+<!-- Physical Route & Map Context -->
+<div class="p-6 rounded-2xl bg-white/90 dark:bg-[#151a33]/90 backdrop-blur-xl shadow-sm border border-purple-100/80 dark:border-purple-500/20 relative overflow-hidden glow-card spotlight-card transition-colors duration-300">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sky-600 dark:text-sky-400 text-[20px]">public</span>
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-white font-bold">Network Origin &amp; Topographic Lock</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-mono text-[11px] font-semibold">
+  GEOIP-PRECISION: 10KM
+</span>
+</div>
+<!-- Map Visualizer with Neon Marker on Crisp Light Background -->
+<div class="relative w-full h-56 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 shadow-inner group" data-location="Frankfurt, Germany">
+<!-- Subtle Vector Map Grid Effect -->
+<div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px] opacity-70"></div>
+<div class="absolute inset-0 bg-gradient-to-tr from-purple-50/50 via-white/20 to-pink-50/40 dark:from-purple-950/40 dark:via-transparent dark:to-pink-950/30"></div>
+<!-- Radar Target Overlays -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="relative w-40 h-40 rounded-full border border-purple-300/40 dark:border-purple-500/40 flex items-center justify-center animate-pulse">
+<div class="w-24 h-24 rounded-full border border-pink-400/40 dark:border-pink-500/40 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-pink-100/70 dark:bg-pink-900/60 border border-pink-300 dark:border-pink-500 flex items-center justify-center shadow-md shadow-pink-500/20">
+<span class="w-4 h-4 rounded-full bg-pink-600 animate-ping"></span>
+<span class="absolute w-3 h-3 rounded-full bg-purple-700"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Coordinate HUD Overlay -->
+<div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-sm font-mono text-[11px] text-sky-700 dark:text-sky-300 flex items-center gap-3">
+<span>LAT: 50.1109° N</span>
+<span class="text-slate-300 dark:text-slate-600">•</span>
+<span>LON: 8.6821° E</span>
+<span class="text-slate-300 dark:text-slate-600">•</span>
+<span class="text-slate-900 dark:text-white font-semibold">Frankfurt IX (DE-CIX Core)</span>
+</div>
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-white/95 dark:bg-slate-800/95 border border-rose-200 dark:border-rose-800 shadow-sm font-label-sm text-label-sm text-rose-600 dark:text-rose-400 flex items-center gap-1.5 font-bold">
+<span class="w-2 h-2 rounded-full bg-rose-500"></span>
+  BGP Hijack Risk: NOMINAL
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+<span class="text-slate-500 dark:text-slate-400 font-label-sm text-label-sm block">ISP Org</span>
+<span class="font-semibold text-slate-900 dark:text-white font-body-sm text-body-sm truncate block">Hetzner Online GmbH</span>
+</div>
+<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+<span class="text-slate-500 dark:text-slate-400 font-label-sm text-label-sm block">Autonomous System</span>
+<span class="font-mono text-purple-700 dark:text-purple-300 font-bold font-body-sm text-body-sm block">AS24940</span>
+</div>
+<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+<span class="text-slate-500 dark:text-slate-400 font-label-sm text-label-sm block">Inbound Hop Latency</span>
+<span class="font-mono text-sky-600 dark:text-sky-400 font-semibold font-body-sm text-body-sm block">18.4 ms (Avg)</span>
+</div>
+<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+<span class="text-slate-500 dark:text-slate-400 font-label-sm text-label-sm block">Tor / VPN Exit</span>
+<span class="font-semibold text-pink-600 dark:text-pink-400 font-body-sm text-body-sm block">False (Bare Metal)</span>
+</div>
+</div>
+</div>
+<!-- Cryptographic Fingerprints Panel -->
+<div class="p-6 rounded-2xl bg-white/90 dark:bg-[#151a33]/90 backdrop-blur-xl shadow-sm border border-purple-100/80 dark:border-purple-500/20 glow-card spotlight-card transition-colors duration-300">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[20px]">enhanced_encryption</span>
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-white font-bold">Cryptographic Payload &amp; TLS Signatures</h3>
+</div>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-slate-400 font-medium">Client/Server Hashes</span>
+</div>
+<div class="space-y-3 font-mono text-body-sm">
+<!-- JARM -->
+<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200 font-bold text-xs shrink-0">JARM</span>
+<span class="text-slate-800 dark:text-slate-200 truncate font-medium">29d29d00029d29d21c29d29d29d29d8514930f7ab3ba9f491c3d11b37064d4</span>
+</div>
+<button class="text-slate-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors shrink-0 p-1" onclick="navigator.clipboard.writeText('29d29d00029d29d21c29d29d29d29d8514930f7ab3ba9f491c3d11b37064d4'); celebrateCheer('Hash Copied! 🔐', 'JARM signature copied')" title="Copy hash">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+<!-- JA3 -->
+<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-sky-50/50 dark:hover:bg-sky-950/30 transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200 font-bold text-xs shrink-0">JA3</span>
+<span class="text-slate-800 dark:text-slate-200 truncate font-medium">72c64932522a788e89c905fd4b508bc2</span>
+</div>
+<button class="text-slate-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors shrink-0 p-1" onclick="navigator.clipboard.writeText('72c64932522a788e89c905fd4b508bc2'); celebrateCheer('Hash Copied! 🔐', 'JA3 fingerprint copied')" title="Copy hash">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+<!-- JA3S -->
+<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-pink-50/50 dark:hover:bg-pink-950/30 transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="px-2 py-0.5 rounded bg-pink-100 dark:bg-pink-900/60 text-pink-800 dark:text-pink-200 font-bold text-xs shrink-0">JA3S</span>
+<span class="text-slate-800 dark:text-slate-200 truncate font-medium">fd423602f27d36c4915123bea45e8b1b</span>
+</div>
+<button class="text-slate-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors shrink-0 p-1" onclick="navigator.clipboard.writeText('fd423602f27d36c4915123bea45e8b1b'); celebrateCheer('Hash Copied! 🔐', 'JA3S server fingerprint copied')" title="Copy hash">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+<!-- Dropped Binary SHA-256 -->
+<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-rose-50/50 dark:hover:bg-rose-950/30 transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 font-bold text-xs shrink-0">SHA256 (Payload)</span>
+<span class="text-slate-800 dark:text-slate-200 truncate font-medium">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
+</div>
+<button class="text-slate-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors shrink-0 p-1" onclick="navigator.clipboard.writeText('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'); celebrateCheer('Hash Copied! 🔐', 'SHA256 payload checksum copied')" title="Copy hash">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 30-Day Volumetric Heat & Attack Spike Signature -->
+<div class="p-6 rounded-2xl bg-white/90 dark:bg-[#151a33]/90 backdrop-blur-xl shadow-sm border border-purple-100/80 dark:border-purple-500/20 glow-card spotlight-card transition-colors duration-300">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-pink-600 dark:text-pink-400 text-[20px]">show_chart</span>
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-white font-bold">Telemetry Activity Trend (30 Days)</h3>
+</div>
+<span class="text-rose-600 dark:text-rose-400 font-mono font-bold text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+  +382% Peak Bursts
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-slate-600 dark:text-slate-300 mb-4">
+  Volumetric packet frequency across distributed honeynet cages. Major synchronization with Midnight Blizzard campaign window #09.
+</p>
+<!-- SVG Sparkline on Light / Dark Surface -->
+<div class="h-32 w-full pt-4">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 500 100">
+<defs>
+<lineargradient id="cyberGradientLight" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ec4899" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#ec4899" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<line class="stroke-slate-200 dark:stroke-slate-700/60" stroke-dasharray="3 3" x1="0" x2="500" y1="20" y2="20"></line>
+<line class="stroke-slate-200 dark:stroke-slate-700/60" stroke-dasharray="3 3" x1="0" x2="500" y1="60" y2="60"></line>
+<line class="stroke-slate-300 dark:stroke-slate-700" x1="0" x2="500" y1="99" y2="99"></line>
+<path d="M 0,95 Q 40,92 70,88 T 140,84 T 210,65 T 260,78 T 310,32 T 340,90 T 380,18 T 420,10 T 460,40 T 500,8 Z" fill="url(#cyberGradientLight)"></path>
+<path d="M 0,95 Q 40,92 70,88 T 140,84 T 210,65 T 260,78 T 310,32 T 340,90 T 380,18 T 420,10 T 460,40 T 500,8" fill="none" stroke="#ec4899" stroke-width="2.5"></path>
+<circle class="animate-ping" cx="380" cy="18" fill="#f43f5e" opacity="0.75" r="4"></circle>
+<circle cx="380" cy="18" fill="#f43f5e" r="3.5"></circle>
+<circle class="animate-ping" cx="420" cy="10" fill="#7c3aed" opacity="0.75" r="4"></circle>
+<circle cx="420" cy="10" fill="#7c3aed" r="3.5"></circle>
+</svg>
+</div>
+<div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-[11px] font-mono mt-3 px-1 font-medium">
+<span>D-30 (Quiet)</span>
+<span>D-21 (First Probe)</span>
+<span>D-12 (Scanning)</span>
+<span class="text-rose-600 dark:text-rose-400 font-bold">D-3 (Exploitation Peak)</span>
+<span class="text-purple-700 dark:text-purple-400 font-bold">Live (Persistence)</span>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Graph Topology, Resolutions, Action Code (5 cols) -->
+<div class="xl:col-span-5 flex flex-col gap-6">
+<!-- Connected Topological Entities -->
+<div class="p-6 rounded-2xl bg-white/90 dark:bg-[#151a33]/90 backdrop-blur-xl shadow-sm border border-purple-100/80 dark:border-purple-500/20 glow-card spotlight-card transition-colors duration-300">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[20px]">share</span>
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-white font-bold">Correlated Entity Mesh</h3>
+</div>
+<a class="font-label-sm text-label-sm text-purple-700 dark:text-purple-400 hover:text-purple-800 hover:underline flex items-center gap-1 font-bold" href="#">
+  Open Graph View
+  <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<!-- Topology Canvas Container with Pastel nodes on Light/Dark Slate -->
+<div class="relative w-full h-52 bg-slate-50 dark:bg-slate-900/80 rounded-xl p-4 overflow-hidden flex items-center justify-center border border-slate-200 dark:border-slate-700">
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-60">
+<line stroke="#a855f7" stroke-dasharray="4 2" stroke-width="1.5" x1="50%" x2="20%" y1="50%" y2="25%"></line>
+<line stroke="#ec4899" stroke-width="1.5" x1="50%" x2="80%" y1="50%" y2="28%"></line>
+<line stroke="#0284c7" stroke-dasharray="2 2" stroke-width="1.5" x1="50%" x2="68%" y1="50%" y2="82%"></line>
+<line stroke="#f43f5e" stroke-width="2" x1="50%" x2="22%" y1="50%" y2="75%"></line>
+</svg>
+<!-- Center Target Node -->
+<div class="absolute z-10 flex flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-white dark:bg-slate-800 border-2 border-pink-500 flex items-center justify-center shadow-md shadow-pink-500/25">
+<span class="material-symbols-outlined text-pink-600 dark:text-pink-400 text-[22px]">target</span>
+</div>
+<span class="font-mono text-[10px] text-slate-900 dark:text-white font-bold mt-1 bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 rounded shadow-xs">194.26.29.112</span>
+</div>
+<!-- Connected Node 1 (C2 Domain) -->
+<div class="absolute top-4 left-4 flex items-center gap-2 group cursor-pointer hover:scale-105 transition-transform" onclick="mascotCheer('GhostNode Discovered', 'Found primary command and control domain ghostnode-api.live!', '🌐')">
+<div class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-purple-300 dark:border-purple-600 flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[16px]">domain</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono text-[10px] text-slate-900 dark:text-white font-bold">ghostnode-api.live</span>
+<span class="text-[9px] text-slate-500 dark:text-slate-400 font-medium">Primary C2 Origin</span>
+</div>
+</div>
+<!-- Connected Node 2 (S3 Storage) -->
+<div class="absolute top-4 right-4 flex items-center gap-2 group cursor-pointer hover:scale-105 transition-transform text-right" onclick="mascotCheer('S3 Bucket Tagged', 'Exfiltration bucket s3-sync-edge-de flagged for takedown!', '🗄️')">
+<div class="flex flex-col items-end">
+<span class="font-mono text-[10px] text-slate-900 dark:text-white font-bold">s3-sync-edge-de</span>
+<span class="text-[9px] text-slate-500 dark:text-slate-400 font-medium">Exfiltration Drop</span>
+</div>
+<div class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-pink-300 dark:border-pink-600 flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-pink-600 dark:text-pink-400 text-[16px]">folder_zip</span>
+</div>
+</div>
+<!-- Connected Node 3 (Compromised Host) -->
+<div class="absolute bottom-4 left-6 flex items-center gap-2 group cursor-pointer hover:scale-105 transition-transform" onclick="mascotCheer('Host Quarantine', 'SRV-FINANCE-04 isolated from internal VLAN subnet!', '💻')">
+<div class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-rose-300 dark:border-rose-600 flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-rose-600 dark:text-rose-400 text-[16px]">dns</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono text-[10px] text-rose-600 dark:text-rose-400 font-bold">SRV-FINANCE-04</span>
+<span class="text-[9px] text-slate-500 dark:text-slate-400 font-medium">Target Host (Quarantined)</span>
+</div>
+</div>
+<!-- Connected Node 4 (Honeypot) -->
+<div class="absolute bottom-4 right-8 flex items-center gap-2 group cursor-pointer hover:scale-105 transition-transform text-right" onclick="mascotCheer('Decoy Cage Engaged', 'Honeynet#4 actively harvesting attacker keystrokes!', '🪤')">
+<div class="flex flex-col items-end">
+<span class="font-mono text-[10px] text-sky-700 dark:text-sky-300 font-bold">Cage-EU-Honeynet#4</span>
+<span class="text-[9px] text-slate-500 dark:text-slate-400 font-medium">Decoy Trapped</span>
+</div>
+<div class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-sky-300 dark:border-sky-600 flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-sky-600 dark:text-sky-400 text-[16px]">shield</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Passive DNS Resolutions Table -->
+<div class="p-6 rounded-2xl bg-white/90 dark:bg-[#151a33]/90 backdrop-blur-xl shadow-sm border border-purple-100/80 dark:border-purple-500/20 glow-card spotlight-card transition-colors duration-300">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sky-600 dark:text-sky-400 text-[20px]">dns</span>
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-white font-bold">Historical Passive DNS</h3>
+</div>
+<span class="font-label-sm text-label-sm text-slate-500 dark:text-slate-400 font-mono font-medium">5 Records Found</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 font-label-sm text-label-sm uppercase tracking-wider">
+<th class="pb-2">FQDN Identity</th>
+<th class="pb-2">First Seen</th>
+<th class="pb-2">Last Seen</th>
+<th class="pb-2 text-right">TTL</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
+<tr>
+<td class="py-2.5 text-purple-700 dark:text-purple-300 font-semibold truncate max-w-[160px]">cdn-ghost.phantom.cc</td>
+<td class="py-2.5 text-slate-500 dark:text-slate-400 text-[11px]">2025-02-14</td>
+<td class="py-2.5 text-pink-600 dark:text-pink-400 font-medium text-[11px]">2025-02-23</td>
+<td class="py-2.5 text-right text-sky-700 dark:text-sky-300 font-medium">30s</td>
+</tr>
+<tr>
+<td class="py-2.5 text-purple-700 dark:text-purple-300 font-semibold truncate max-w-[160px]">auth.velvet-relay.net</td>
+<td class="py-2.5 text-slate-500 dark:text-slate-400 text-[11px]">2025-01-29</td>
+<td class="py-2.5 text-slate-500 dark:text-slate-400 text-[11px]">2025-02-03</td>
+<td class="py-2.5 text-right text-sky-700 dark:text-sky-300 font-medium">60s</td>
+</tr>
+<tr>
+<td class="py-2.5 text-purple-700 dark:text-purple-300 font-semibold truncate max-w-[160px]">updates-cloud-sync.org</td>
+<td class="py-2.5 text-slate-500 dark:text-slate-400 text-[11px]">2025-01-11</td>
+<td class="py-2.5 text-slate-500 dark:text-slate-400 text-[11px]">2025-01-20</td>
+<td class="py-2.5 text-right text-sky-700 dark:text-sky-300 font-medium">300s</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Ready-to-Run Mitigation Scripts (Clean Terminal Card) -->
+<div class="p-6 rounded-2xl bg-white/90 dark:bg-[#151a33]/90 backdrop-blur-xl shadow-sm border border-purple-100/80 dark:border-purple-500/20 glow-card spotlight-card transition-colors duration-300">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-pink-600 dark:text-pink-400 text-[20px]">terminal</span>
+<h3 class="font-headline-sm text-headline-sm text-slate-900 dark:text-white font-bold">Instant Containment Code</h3>
+</div>
+<div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg border border-slate-200 dark:border-slate-700">
+<button class="px-2.5 py-0.5 rounded text-[11px] font-bold font-mono bg-purple-600 text-white shadow-xs" id="tab-iptables" onclick="switchSnippet('iptables')">
+  iptables
+</button>
+<button class="px-2.5 py-0.5 rounded text-[11px] font-bold font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" id="tab-suricata" onclick="switchSnippet('suricata')">
+  Suricata
+</button>
+<button class="px-2.5 py-0.5 rounded text-[11px] font-bold font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" id="tab-cisco" onclick="switchSnippet('cisco')">
+  Cisco ASA
+</button>
+</div>
+</div>
+<!-- Clean Light Terminal Display -->
+<div class="relative bg-slate-900 dark:bg-black/80 p-4 rounded-xl font-mono text-xs text-slate-200 overflow-x-auto border-l-4 border-purple-500 shadow-inner">
+<pre class="text-sky-300" id="code-content"><code># Threat Netra Automated Block Rule
+iptables -I INPUT -s 194.26.29.112 -j DROP
+iptables -I FORWARD -d 194.26.29.112 -j DROP
+iptables -I OUTPUT -d 194.26.29.112 -j REJECT --reject-with icmp-admin-prohibited</code></pre>
+<button class="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors" onclick="copySnippet()" title="Copy rule to clipboard">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- NetraBot AI Threat Brief Card -->
+<div class="p-6 rounded-2xl bg-gradient-to-br from-white via-purple-50/40 to-pink-50/50 dark:from-[#151a33] dark:via-purple-950/40 dark:to-pink-950/30 backdrop-blur-xl shadow-sm border border-purple-200/90 dark:border-purple-500/30 relative overflow-hidden glow-card spotlight-card transition-colors duration-300">
+<div class="flex items-start gap-3.5 mb-3">
+<div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-950/70 border border-pink-200 dark:border-pink-800 flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-pink-600 dark:text-pink-400 text-[22px]">smart_toy</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-slate-900 dark:text-white font-bold">NetraBot Autonomous Copilot</span>
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-pink-100 dark:bg-pink-900/60 text-pink-700 dark:text-pink-300 uppercase font-mono">SOC Advisor</span>
+</div>
+<span class="text-slate-500 dark:text-slate-400 text-body-sm font-medium">Generated 2 minutes ago via Fine-Tuned Llama-3-Sec</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-body-sm text-body-sm leading-relaxed mb-4 shadow-xs">
+  "Target host is actively orchestrating multi-stage credential exfiltration using encrypted WebSocket relays mimicking AWS S3 traffic. High urgency for perimeter containment. Suggest isolating host <span class="font-mono text-pink-600 dark:text-pink-400 font-bold">SRV-FINANCE-04</span> immediately and resetting Kerberos ticket keys."
+</div>
+<div class="flex flex-wrap items-center justify-between gap-3">
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-label-sm text-label-sm font-bold shadow-md shadow-purple-600/20 transition-all active:scale-95" onclick="celebrateCheer('Playbook Enforced! ⚡', 'Containment workflow triggered for SRV-FINANCE-04 &amp; 194.26.29.112 (+250 XP)')">
+<span class="material-symbols-outlined text-[16px]">auto_fix_high</span>
+  Enforce Automated Containment Playbook
+</button>
+<button class="font-label-sm text-label-sm text-purple-700 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 hover:underline font-bold" onclick="celebrateCheer('LLM Reasoning Stack', 'Decoded multi-hop reasoning chain from Llama-3-Sec engine')">
+  Query Raw LLM Reasoning
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Toast Alert / XP Burst Bubble -->
+<div class="pointer-events-none fixed top-24 right-8 z-50 transform transition-all duration-300 opacity-0 translate-y-3" id="toast-burst">
+<div class="px-4 py-3 rounded-2xl bg-white/95 dark:bg-[#161c36]/95 border-2 border-pink-400 dark:border-pink-500/80 shadow-2xl backdrop-blur-xl flex items-center gap-3">
+<div class="text-2xl" id="toast-icon">🎉</div>
+<div>
+<div class="font-headline-sm text-xs font-bold text-slate-900 dark:text-white" id="toast-title">Cheer Unlocked!</div>
+<div class="text-[11px] text-pink-600 dark:text-pink-400 font-medium" id="toast-msg">NetraBot cheering on the squad!</div>
+</div>
+</div>
+</div>
+<script>
+    const snippets = {
+      iptables: `# Threat Netra Automated Block Rule\niptables -I INPUT -s 194.26.29.112 -j DROP\niptables -I FORWARD -d 194.26.29.112 -j DROP\niptables -I OUTPUT -d 194.26.29.112 -j REJECT --reject-with icmp-admin-prohibited`,
+      suricata: `# Suricata Signature for Threat Netra Indicator 194.26.29.112\nalert ip 194.26.29.112 any -> $HOME_NET any (msg:"THREAT_NETRA VelvetPhantom C2 Inbound Hit"; classtype:trojan-activity; sid:980029112; rev:1;)\nalert ip $HOME_NET any -> 194.26.29.112 any (msg:"THREAT_NETRA VelvetPhantom Exfil Relay Beacon"; classtype:trojan-activity; sid:980029113; rev:1;)`,
+      cisco: `# Cisco ASA Access-List Snippet\naccess-list OUTSIDE_IN extended deny ip host 194.26.29.112 any log interval 300\naccess-list INSIDE_OUT extended deny ip any host 194.26.29.112 log interval 300\nclear xlate ip 194.26.29.112`
+    };
+
+    function switchSnippet(tool) {
+      const codeElement = document.getElementById('code-content');
+      if (codeElement && snippets[tool]) {
+        codeElement.querySelector('code').textContent = snippets[tool];
+      }
+
+      const tabs = ['iptables', 'suricata', 'cisco'];
+      tabs.forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (el) {
+          if (t === tool) {
+            el.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold font-mono bg-purple-600 text-white shadow-xs';
+          } else {
+            el.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+          }
+        }
+      });
+    }
+
+    function copySnippet() {
+      const code = document.getElementById('code-content')?.querySelector('code')?.textContent || '';
+      if (code) {
+        navigator.clipboard.writeText(code);
+        celebrateCheer('Mitigation Code Copied! 📋', 'Firewall rule payload saved to clipboard');
+      }
+    }
+
+    // Theme Switcher Functionality
+    function setTheme(mode) {
+      const htmlEl = document.documentElement;
+      const lightBtn = document.getElementById('theme-btn-light');
+      const darkBtn = document.getElementById('theme-btn-dark');
+
+      if (mode === 'dark') {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+        if (darkBtn && lightBtn) {
+          darkBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-purple-600 text-white shadow-sm';
+          lightBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-transparent text-slate-400 hover:text-slate-200';
+        }
+      } else {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        if (darkBtn && lightBtn) {
+          lightBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-white text-purple-700 shadow-sm';
+          darkBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-transparent text-slate-600 hover:text-purple-600';
+        }
+      }
+    }
+
+    // Interactive Mascot Cheer & Toast Feedback
+    let toastTimer;
+    function mascotCheer(name, msg, icon) {
+      celebrateCheer(name, msg, icon);
+    }
+
+    function celebrateCheer(title, msg, icon = '✨') {
+      const toast = document.getElementById('toast-burst');
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-msg');
+      const iconEl = document.getElementById('toast-icon');
+
+      if (!toast || !titleEl || !msgEl || !iconEl) return;
+
+      titleEl.textContent = title;
+      msgEl.textContent = msg;
+      iconEl.textContent = icon;
+
+      clearTimeout(toastTimer);
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 3400);
+    }
+  </script>
+</main>
+<!-- Floating NetraBot Copilot Bottom Action Dock with Mascot Interaction -->
+<div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-purple-500/30 shadow-lg shadow-purple-500/10 cursor-pointer" onclick="mascotCheer('NetraBot Copilot', '🤖 Ready! Threat analysis synchronized. All systems nominal! 💖', '✨')">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-slate-900 dark:text-white">NetraBot Copilot</span>
+<span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Ready to assist triage • Tap me!</span>
+</div>
+</div>
+<button class="group relative w-14 h-14 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center shadow-lg shadow-pink-500/30 hover:scale-105 active:scale-95 transition-transform" onclick="mascotCheer('NetraBot Turbo Boost', '🚀 Supercharged heuristic scans active! +100 XP', '⚡')" title="NetraBot Assistant" type="button">
+<span class="material-symbols-outlined text-white text-[26px] group-hover:rotate-12 transition-transform">pest_control</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-sky-500 flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-white text-[10px] font-bold">smart_toy</span>
+</span>
+</button>
+</div>
+<!-- Crisp Light/Dark Footer -->
+<footer class="w-full bg-white dark:bg-[#0c1021] border-t border-slate-200 dark:border-slate-800 py-8 mt-12 transition-colors duration-300">
+<div class="max-w-7xl mx-auto px-space-gutter flex flex-col md:flex-row items-center justify-between gap-space-sm text-slate-500 dark:text-slate-400">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-slate-900 dark:text-white font-bold">Threat Netra</span>
+<span class="font-body-sm text-body-sm">— Threat Intelligence Platform · Ctrl Cuties 🐾</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-label-sm text-label-sm text-purple-700 dark:text-purple-300 font-semibold">Analyst Review Required</span>
+<span class="text-slate-300 dark:text-slate-600">•</span>
+<span class="font-body-sm text-body-sm">Ctrl Cuties · Avishkar'26</span>
+</div>
+</div>
+</footer>
+<script>
+document.querySelectorAll('.spotlight-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--mouse-x', `${x}px`);
+    card.style.setProperty('--mouse-y', `${y}px`);
+  });
+});
+</script>
+<script src="/assets/threat-netra.js" defer></script></body></html>
+

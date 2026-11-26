@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>  <link rel="stylesheet" href="/assets/content-cleanup.css">
+</head><body class="bg-[#faf8ff] font-body-md text-slate-800 antialiased selection:bg-purple-200 selection:text-purple-900"><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin:0; padding:0; }
+      body { overscroll-behavior:none; }
+      main > :first-child { margin-top:0!important; }
+      main > :last-child { margin-bottom:0!important; }
+    }
+    ::-webkit-scrollbar { display:none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#faf8ff",
+            "background": "#faf8ff",
+            "inverse-on-surface": "#eef0ff",
+            "on-secondary-container": "#600037",
+            "surface-container-low": "#f2f3ff",
+            "surface-tint": "#732ee4",
+            "tertiary-container": "#006d9c",
+            "on-primary-container": "#ede0ff",
+            "secondary-container": "#fd56a7",
+            "tertiary-fixed": "#c9e6ff",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#001e2f",
+            "primary-fixed-dim": "#d2bbff",
+            "on-secondary-fixed-variant": "#8c0053",
+            "surface-dim": "#d2d9f4",
+            "outline-variant": "#ccc3d8",
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#dae2fd",
+            "surface-container": "#eaedff",
+            "surface-container-highest": "#dae2fd",
+            "outline": "#7b7487",
+            "primary-fixed": "#eaddff",
+            "on-tertiary-fixed-variant": "#004c6e",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#ffd9e4",
+            "on-tertiary-container": "#cfe9ff",
+            "tertiary": "#005479",
+            "tertiary-fixed-dim": "#89ceff",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#d2bbff",
+            "error-container": "#ffdad6",
+            "primary": "#630ed4",
+            "on-error-container": "#93000a",
+            "secondary": "#b4136d",
+            "surface-bright": "#faf8ff",
+            "on-background": "#131b2e",
+            "on-primary-fixed-variant": "#5a00c6",
+            "secondary-fixed-dim": "#ffb0cd",
+            "on-surface-variant": "#4a4455",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#e2e7ff",
+            "on-secondary-fixed": "#3e0022",
+            "on-primary-fixed": "#25005a",
+            "inverse-surface": "#283044",
+            "primary-container": "#7c3aed",
+            "on-surface": "#131b2e",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.25rem",
+            "margin-tablet": "2rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "2.5rem"
+          },
+          fontFamily: {
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["JetBrains Mono"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["JetBrains Mono"],
+            "body-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @keyframes orb-float-1 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.35; }
+      50% { transform: translate(50px, -30px) scale(1.12); opacity: 0.55; }
+    }
+    @keyframes orb-float-2 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.3; }
+      50% { transform: translate(-40px, 40px) scale(1.15); opacity: 0.5; }
+    }
+    @keyframes orb-float-3 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.25; }
+      50% { transform: translate(30px, 50px) scale(0.95); opacity: 0.45; }
+    }
+    .animate-orb-1 { animation: orb-float-1 14s ease-in-out infinite; }
+    .animate-orb-2 { animation: orb-float-2 18s ease-in-out infinite; }
+    .animate-orb-3 { animation: orb-float-3 16s ease-in-out infinite; }
+    .glow-card {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    .glow-card:hover {
+      border-color: rgba(124, 58, 237, 0.45) !important;
+      box-shadow: 0 12px 32px -4px rgba(124, 58, 237, 0.14), 0 4px 12px -2px rgba(0, 0, 0, 0.04) !important;
+      transform: translateY(-2px);
+    }
+  </style>
+<!-- Luminous Pastel Ambient Blooms -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" id="ambient-glowing-backdrop">
+<div class="absolute -top-32 -left-32 w-[650px] h-[650px] rounded-full blur-[140px] bg-purple-300/35 animate-orb-1"></div>
+<div class="absolute top-1/4 -right-28 w-[550px] h-[550px] rounded-full blur-[150px] bg-pink-200/40 animate-orb-2"></div>
+<div class="absolute -bottom-24 left-1/3 w-[600px] h-[600px] rounded-full blur-[160px] bg-sky-200/40 animate-orb-3"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-white/40 via-purple-50/20 to-white/60"></div>
+<div class="absolute inset-0 pointer-events-none overflow-hidden select-none"><div class="absolute top-28 left-80 pointer-events-auto cursor-pointer animate-mascot-1 group transition-transform hover:scale-110 active:scale-95"><div class="relative flex flex-col items-center"><div class="mb-1 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-pink-200/80 shadow-md text-[11px] font-bold text-pink-700 whitespace-nowrap animate-bubble flex items-center gap-1.5"><span class="text-xs">🐱</span><span>Bit-Kitty: All Safe! 💖</span><span class="text-[9px] px-1.5 py-0.2 bg-pink-100 rounded-full text-pink-600">+50 Cutie XP</span></div><div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-300 via-pink-100 to-purple-100 p-0.5 shadow-lg shadow-pink-500/20 ring-2 ring-pink-200/70 flex items-center justify-center"><div class="w-full h-full rounded-[14px] bg-white/90 flex flex-col items-center justify-center relative"><span class="material-symbols-outlined text-[28px] text-pink-600">pets</span><span class="absolute -top-1 -right-1 flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pink-500"></span></span></div></div></div></div><div class="absolute top-72 left-8 pointer-events-auto cursor-pointer animate-mascot-2 group transition-transform hover:scale-110 active:scale-95"><div class="relative flex flex-col items-center"><div class="mb-1 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-purple-200/80 shadow-md text-[11px] font-bold text-purple-700 whitespace-nowrap animate-bubble flex items-center gap-1"><span class="text-xs">🛡️</span><span>Aegis-Chan: Shield 100%! ✨</span></div><div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-400 to-pink-300 p-0.5 shadow-md shadow-purple-500/20 ring-2 ring-purple-200 flex items-center justify-center"><div class="w-full h-full rounded-[14px] bg-white/90 flex items-center justify-center"><span class="material-symbols-outlined text-[24px] text-purple-600">verified_user</span></div></div></div></div><div class="absolute bottom-28 left-96 pointer-events-auto cursor-pointer animate-mascot-3 group transition-transform hover:scale-110 active:scale-95"><div class="relative flex flex-col items-center"><div class="mb-1 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-emerald-200/80 shadow-md text-[11px] font-bold text-emerald-700 whitespace-nowrap animate-bubble flex items-center gap-1"><span class="text-xs">🌸</span><span>Byte-Bug: Debugging Sweetly ✨</span></div><div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-300 to-sky-200 p-0.5 shadow-md ring-2 ring-emerald-200 flex items-center justify-center"><div class="w-full h-full rounded-[14px] bg-white/90 flex items-center justify-center"><span class="material-symbols-outlined text-[22px] text-emerald-600">bug_report</span></div></div></div></div><div class="absolute top-44 right-96 pointer-events-auto cursor-pointer animate-mascot-4 group transition-transform hover:scale-110 active:scale-95"><div class="relative flex flex-col items-center"><div class="mb-1 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-amber-200/80 shadow-md text-[11px] font-bold text-amber-700 whitespace-nowrap animate-bubble flex items-center gap-1"><span class="text-xs">🗝️</span><span>Cookie-Key: Passkey Ready!</span></div><div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-300 to-pink-300 p-0.5 shadow-md ring-2 ring-amber-200 flex items-center justify-center"><div class="w-full h-full rounded-[14px] bg-white/90 flex items-center justify-center"><span class="material-symbols-outlined text-[22px] text-amber-500">key</span></div></div></div></div><div class="absolute bottom-40 right-28 pointer-events-auto cursor-pointer animate-mascot-5 group transition-transform hover:scale-110 active:scale-95"><div class="relative flex flex-col items-center"><div class="mb-1 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-sky-200/80 shadow-md text-[11px] font-bold text-sky-700 whitespace-nowrap animate-bubble flex items-center gap-1"><span class="text-xs">⚡</span><span>Ping-Penguin: 0ms</span></div><div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-400 to-purple-300 p-0.5 shadow-md ring-2 ring-sky-200 flex items-center justify-center"><div class="w-full h-full rounded-[14px] bg-white/90 flex items-center justify-center"><span class="material-symbols-outlined text-[22px] text-sky-600">headset_mic</span></div></div></div></div><div class="absolute top-36 left-1/4 text-pink-400 animate-twinkle text-lg pointer-events-none">✦</div><div class="absolute top-64 right-1/3 text-purple-400 animate-twinkle text-sm pointer-events-none" style="animation-delay: 1.4s;">★</div><div class="absolute bottom-48 left-1/2 text-sky-400 animate-twinkle text-base pointer-events-none" style="animation-delay: 0.8s;">✦</div><div class="absolute top-1/2 right-16 text-pink-300 animate-twinkle text-xs pointer-events-none" style="animation-delay: 2.2s;">💖</div><div class="absolute top-20 right-1/4 text-purple-300 animate-twinkle text-xs pointer-events-none" style="animation-delay: 1.8s;">✨</div><div class="absolute bottom-20 left-1/4 text-pink-300 animate-twinkle text-xs pointer-events-none" style="animation-delay: 2.7s;">🌸</div></div></div>
+<!-- FLOATING NAVIGATION DOCK -->
+<header class="fixed top-0 left-0 right-0 z-50 px-space-md py-space-sm">
+<div class="h-20 w-full max-w-[1600px] mx-auto px-space-lg bg-white/85 backdrop-blur-2xl rounded-2xl border border-slate-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-lg shrink-0">
+<div class="flex items-center gap-space-sm group cursor-pointer">
+<div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200/60 flex items-center justify-center shadow-sm shadow-purple-500/10">
+<span class="material-symbols-outlined text-primary text-[24px]">security</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-slate-900 tracking-tight font-extrabold">Threat Netra</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-pink-50 text-pink-700 border border-pink-200/70 tracking-wider uppercase">v2.4</span>
+</div>
+<span class="font-label-sm text-label-sm text-pink-600 font-semibold">by Ctrl Cuties</span>
+</div>
+</div>
+<nav class="hidden xl:flex items-center gap-1 bg-slate-100/80 p-1.5 rounded-xl border border-slate-200/60">
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="overview" href="../dashboard/code.html">Overview</a>
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="threat-explorer" href="../explorer/code.html">Threat Explorer</a>
+<a aria-current="page" class="px-space-md py-1.5 rounded-lg transition-colors bg-primary text-white font-label-md text-label-md font-semibold shadow-sm shadow-purple-600/30" data-path="threat-graph" href="../graph/code.html">Threat Graph</a>
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="potential-clusters" href="../clusters/code.html">Potential Clusters</a>
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="ai-reports" href="../reports/code.html">AI Reports</a>
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="feed-monitor" href="../feed-monitor/code.html">Feed Monitor</a>
+<a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="settings" href="../settings/code.html">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-pink-50 border border-pink-200/80 text-pink-700 font-label-sm text-label-sm shadow-xs"><span class="material-symbols-outlined text-[16px] text-pink-500 animate-bounce">favorite</span><span class="font-bold">Mascots Vigilant</span><span class="text-[10px] px-1.5 py-0.5 rounded-full bg-pink-100 text-pink-700 font-bold">5 Active</span></div><div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="font-label-sm text-label-sm text-emerald-700 font-semibold">Demo Content • Not Live</span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-pink-300 text-pink-600 hover:text-pink-700 transition-all font-label-sm text-label-sm shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">volume_up</span>
+<span class="hidden sm:inline font-bold">Audio: ON</span>
+</button>
+<button class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-md shadow-purple-600/25 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+<span class="font-label-sm text-label-sm font-bold">Voice HUD</span>
+<span class="hidden lg:inline text-[10px] uppercase font-bold opacity-90 pl-1">Netra, scan</span>
+</button>
+<div class="h-6 w-[1px] bg-slate-200 mx-0.5 hidden sm:block"></div>
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center ring-2 ring-purple-100 shadow-sm">
+<span class="material-symbols-outlined text-white text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<div role="status" id="demo-content-notice" aria-label="Demo content notice" style="position:fixed;right:16px;top:88px;z-index:49;padding:6px 10px;border:1px solid #f59e0b;border-radius:9999px;background:rgba(255,251,235,.97);color:#92400e;font:600 11px/1.2 ui-monospace,monospace;box-shadow:0 2px 8px rgba(15,23,42,.08)">DEMO DATA · Illustrative only · Not live intelligence</div>
+<!-- MAIN GRAPH CANVAS WORKSPACE -->
+<main class="w-full pt-20 bg-transparent min-h-[calc(100vh-140px)] relative z-10">
+<div class="flex flex-col w-full relative min-h-screen overflow-hidden select-none">
+<!-- Interactive SVG Coordinate Canvas with Nodes & Links -->
+<div class="absolute inset-0 z-0 overflow-hidden cursor-grab active:cursor-grabbing" id="graph-viewport">
+<!-- SVG Light Coordinate Dot Matrix Grid -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="44" id="coord-grid-light" patternunits="userSpaceOnUse" width="44">
+<circle cx="2" cy="2" fill="#94a3b8" opacity="0.32" r="1.2"></circle>
+<path d="M 44 0 L 0 0 0 44" fill="none" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="0.5"></path>
+</pattern>
+<!-- Gradients for Link Beams in Light Mode -->
+<lineargradient id="link-apt-c2-light" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#db2777" stop-opacity="0.85"></stop>
+<stop offset="100%" stop-color="#7c3aed" stop-opacity="0.65"></stop>
+</lineargradient>
+<lineargradient id="link-c2-domain-light" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#7c3aed" stop-opacity="0.85"></stop>
+<stop offset="100%" stop-color="#0284c7" stop-opacity="0.9"></stop>
+</lineargradient>
+<lineargradient id="link-oauth-light" x1="100%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#e11d48" stop-opacity="0.85"></stop>
+<stop offset="100%" stop-color="#dc2626" stop-opacity="0.75"></stop>
+</lineargradient>
+<!-- Soft Prismatic Light Filters -->
+<filter height="160%" id="glow-pink-light" width="160%" x="-30%" y="-30%">
+<fegaussianblur result="blur" stddeviation="6"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+<filter height="160%" id="glow-cyan-light" width="160%" x="-30%" y="-30%">
+<fegaussianblur result="blur" stddeviation="6"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+<filter height="120%" id="card-shadow" width="120%" x="-10%" y="-10%">
+<fedropshadow dx="0" dy="2" flood-color="#000000" flood-opacity="0.08" stddeviation="3"></fedropshadow>
+</filter>
+</defs>
+<rect fill="url(#coord-grid-light)" height="100%" width="100%"></rect>
+</svg>
+<!-- Visual Graph SVG Elements Container -->
+<svg class="absolute inset-0 w-full h-full" id="graph-svg" viewbox="0 0 1600 950">
+<!-- Edges / Connections -->
+<g id="edges-layer" stroke-linecap="round">
+<!-- Center Actor to C2 -->
+<path class="animate-pulse" d="M 780 430 Q 640 370 510 320" fill="none" stroke="url(#link-apt-c2-light)" stroke-dasharray="6,4" stroke-width="2.5"></path>
+<circle fill="#db2777" r="4">
+<animatemotion dur="4.2s" path="M 780 430 Q 640 370 510 320" repeatcount="indefinite"></animatemotion>
+</circle>
+<!-- Center Actor to Domain (Selected) -->
+<path d="M 780 430 Q 860 330 960 270" fill="none" filter="url(#glow-cyan-light)" stroke="url(#link-c2-domain-light)" stroke-width="3"></path>
+<circle fill="#0284c7" r="4.5">
+<animatemotion dur="2.8s" path="M 780 430 Q 860 330 960 270" repeatcount="indefinite"></animatemotion>
+</circle>
+<!-- Center Actor to OAuth App -->
+<path d="M 780 430 Q 720 540 640 610" fill="none" stroke="url(#link-oauth-light)" stroke-dasharray="4,4" stroke-width="2.2"></path>
+<circle fill="#e11d48" r="3.5">
+<animatemotion dur="5s" path="M 780 430 Q 720 540 640 610" repeatcount="indefinite"></animatemotion>
+</circle>
+<!-- Center Actor to Staging Server -->
+<path d="M 780 430 Q 920 480 1020 520" fill="none" stroke="#8b5cf6" stroke-opacity="0.75" stroke-width="2.2"></path>
+<!-- C2 to Staging Lateral -->
+<path d="M 510 320 Q 740 240 960 270" fill="none" stroke="#0284c7" stroke-dasharray="8,6" stroke-opacity="0.6" stroke-width="1.8"></path>
+<!-- Domain to FinTech Endpoint A -->
+<path d="M 960 270 Q 1110 240 1200 200" fill="none" stroke="#e11d48" stroke-opacity="0.8" stroke-width="2.5"></path>
+<circle fill="#e11d48" r="3.5">
+<animatemotion dur="3.6s" path="M 960 270 Q 1110 240 1200 200" repeatcount="indefinite"></animatemotion>
+</circle>
+<!-- Domain to FinTech Endpoint B -->
+<path d="M 960 270 Q 1120 330 1220 360" fill="none" stroke="#0284c7" stroke-opacity="0.65" stroke-width="2"></path>
+<!-- OAuth to Target Identity Endpoint -->
+<path d="M 640 610 Q 560 700 460 720" fill="none" stroke="#db2777" stroke-dasharray="4,4" stroke-opacity="0.75" stroke-width="2"></path>
+<!-- Staging to Victim Datastore -->
+<path d="M 1020 520 Q 1140 620 1190 690" fill="none" stroke="#dc2626" stroke-opacity="0.85" stroke-width="2.5"></path>
+<circle fill="#dc2626" r="4">
+<animatemotion dur="3.2s" path="M 1020 520 Q 1140 620 1190 690" repeatcount="indefinite"></animatemotion>
+</circle>
+<!-- Secondary Cluster Whisper -->
+<path d="M 510 320 Q 380 260 290 230" fill="none" stroke="#94a3b8" stroke-dasharray="4,6" stroke-opacity="0.5" stroke-width="1.2"></path>
+</g>
+<!-- Graph Nodes Layer -->
+<g id="nodes-layer">
+<!-- Secondary Ghost Node: Upstream ASN -->
+<g class="cursor-pointer group" transform="translate(290, 230)">
+<circle fill="#ffffff" filter="url(#card-shadow)" r="22" stroke="#cbd5e1" stroke-width="1.5"></circle>
+<text fill="#334155" font-family="'JetBrains Mono'" font-size="11" font-weight="700" text-anchor="middle" y="4">AS9002</text>
+<text fill="#64748b" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="600" text-anchor="middle" y="38">Upstream Provider</text>
+</g>
+<!-- Node: Compromised OAuth App (Left Bottom) -->
+<g class="cursor-pointer group" transform="translate(640, 610)">
+<circle fill="#ffffff" filter="url(#card-shadow)" r="36" stroke="#fda4af" stroke-width="2"></circle>
+<circle class="animate-spin" fill="none" opacity="0.45" r="44" stroke="#f43f5e" stroke-dasharray="4,4" stroke-width="1.5"></circle>
+<rect fill="#ffe4e6" height="36" rx="8" width="36" x="-18" y="-18"></rect>
+<text fill="#e11d48" font-family="'Material Symbols Outlined'" font-size="18" text-anchor="middle" y="6">apps_outage</text>
+<!-- Metadata Pill Tag -->
+<rect fill="#ffffff" filter="url(#card-shadow)" height="26" rx="13" stroke="#fecdd3" stroke-width="1.2" width="150" x="-75" y="48"></rect>
+<text fill="#be123c" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" text-anchor="middle" y="65">Exchange-Delegated-Sync</text>
+<text fill="#64748b" font-family="'Plus Jakarta Sans'" font-size="10" font-weight="500" text-anchor="middle" y="86">High-Privilege OAuth Token</text>
+</g>
+<!-- Node: Target Identity Endpoint (Victim Cloud) -->
+<g class="cursor-pointer group" transform="translate(460, 720)">
+<circle fill="#ffffff" filter="url(#card-shadow)" r="26" stroke="#cbd5e1" stroke-width="1.5"></circle>
+<rect fill="#f1f5f9" height="28" rx="6" width="28" x="-14" y="-14"></rect>
+<text fill="#475569" font-family="'Material Symbols Outlined'" font-size="16" text-anchor="middle" y="6">manage_accounts</text>
+<text fill="#0f172a" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" text-anchor="middle" y="42">Entra ID Tenant Sync</text>
+<text fill="#64748b" font-family="'Plus Jakarta Sans'" font-size="10" text-anchor="middle" y="56">Target Auth Realm</text>
+</g>
+<!-- Node: C2 Infrastructure IP (Left Top) -->
+<g class="cursor-pointer group" transform="translate(510, 320)">
+<circle fill="#ffffff" filter="url(#card-shadow)" r="34" stroke="#c4b5fd" stroke-width="2"></circle>
+<circle class="animate-pulse" fill="none" opacity="0.4" r="42" stroke="#8b5cf6" stroke-width="1.5"></circle>
+<rect fill="#ede9fe" height="36" rx="8" width="36" x="-18" y="-18"></rect>
+<text fill="#7c3aed" font-family="'Material Symbols Outlined'" font-size="19" text-anchor="middle" y="6">dns</text>
+<!-- Metadata Badge -->
+<rect fill="#ffffff" filter="url(#card-shadow)" height="24" rx="12" stroke="#ddd6fe" stroke-width="1.2" width="124" x="-62" y="46"></rect>
+<text fill="#6d28d9" font-family="'JetBrains Mono'" font-size="11" font-weight="700" text-anchor="middle" y="62">194.26.29.112</text>
+<text fill="#64748b" font-family="'Plus Jakarta Sans'" font-size="10" font-weight="600" text-anchor="middle" y="82">C2 Beacon (Cobalt Strike)</text>
+</g>
+<!-- Node: Staging Server (Right Bottom) -->
+<g class="cursor-pointer group" transform="translate(1020, 520)">
+<circle fill="#ffffff" filter="url(#card-shadow)" r="32" stroke="#c4b5fd" stroke-width="1.8"></circle>
+<rect fill="#f5f3ff" height="32" rx="7" width="32" x="-16" y="-16"></rect>
+<text fill="#7c3aed" font-family="'Material Symbols Outlined'" font-size="17" text-anchor="middle" y="6">storage</text>
+<text fill="#0f172a" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" text-anchor="middle" y="46">s3-sync-edge-cache</text>
+<text fill="#64748b" font-family="'Plus Jakarta Sans'" font-size="10" text-anchor="middle" y="60">Data Exfiltration Hop</text>
+</g>
+<!-- Node: FinTech Target Endpoint 1 -->
+<g class="cursor-pointer group" transform="translate(1200, 200)">
+<circle fill="#ffffff" filter="url(#card-shadow)" r="28" stroke="#fca5a5" stroke-width="2"></circle>
+<circle fill="none" opacity="0.6" r="36" stroke="#ef4444" stroke-dasharray="3,3" stroke-width="1.5"></circle>
+<text fill="#dc2626" font-family="'Material Symbols Outlined'" font-size="16" text-anchor="middle" y="5">account_balance</text>
+<rect fill="#fef2f2" filter="url(#card-shadow)" height="22" rx="11" stroke="#fecaca" stroke-width="1" width="112" x="-56" y="40"></rect>
+<text fill="#b91c1c" font-family="'JetBrains Mono'" font-size="10" font-weight="700" text-anchor="middle" y="55">api.apexpay.int</text>
+<text fill="#ef4444" font-family="'Plus Jakarta Sans'" font-size="9" font-weight="600" text-anchor="middle" y="74">Compromised Ingress</text>
+</g>
+<!-- Node: FinTech Target Endpoint 2 -->
+<g class="cursor-pointer group" transform="translate(1220, 360)">
+<circle fill="#ffffff" filter="url(#card-shadow)" r="26" stroke="#7dd3fc" stroke-width="2"></circle>
+<text fill="#0284c7" font-family="'Material Symbols Outlined'" font-size="16" text-anchor="middle" y="5">security</text>
+<text fill="#0f172a" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" text-anchor="middle" y="42">Swift-Gateway-04</text>
+<text fill="#64748b" font-family="'Plus Jakarta Sans'" font-size="10" text-anchor="middle" y="56">Under Investigation</text>
+</g>
+<!-- Node: Victim Datastore -->
+<g class="cursor-pointer group" transform="translate(1190, 690)">
+<circle fill="#ffffff" filter="url(#card-shadow)" r="28" stroke="#f87171" stroke-width="2.5"></circle>
+<rect fill="#fee2e2" height="30" rx="6" width="30" x="-15" y="-15"></rect>
+<text fill="#b91c1c" font-family="'Material Symbols Outlined'" font-size="18" text-anchor="middle" y="6">database</text>
+<text fill="#991b1b" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="800" text-anchor="middle" y="44">Cust-Vault-Prod-US</text>
+<text fill="#dc2626" font-family="'Plus Jakarta Sans'" font-size="10" font-weight="600" text-anchor="middle" y="58">Active Exfil Triggered</text>
+</g>
+<!-- CENTRAL CORE NODE: Threat Actor Midnight Blizzard / APT29 -->
+<g class="cursor-pointer" transform="translate(780, 430)">
+<!-- Concentric Rings & Soft Pink Halo -->
+<circle class="animate-spin" fill="none" opacity="0.3" r="86" stroke="#db2777" stroke-dasharray="6,8" stroke-width="1.5" style="animation-duration: 28s;"></circle>
+<circle class="animate-spin" fill="none" opacity="0.5" r="72" stroke="#f43f5e" stroke-dasharray="14,6" stroke-width="1.8" style="animation-direction: reverse; animation-duration: 20s;"></circle>
+<circle fill="#fdf2f8" filter="url(#glow-pink-light)" opacity="0.7" r="58"></circle>
+<circle fill="#ffffff" filter="url(#card-shadow)" r="46" stroke="#db2777" stroke-width="3"></circle>
+<!-- Core Icon -->
+<rect fill="#fce7f3" height="44" rx="10" width="44" x="-22" y="-22"></rect>
+<text fill="#be123c" font-family="'Material Symbols Outlined'" font-size="26" text-anchor="middle" y="8">skull</text>
+<!-- Badge Label -->
+<rect fill="#ffffff" filter="url(#card-shadow)" height="34" rx="17" stroke="#f472b6" stroke-width="1.8" width="200" x="-100" y="60"></rect>
+<text fill="#831843" font-family="'Plus Jakarta Sans'" font-size="13" font-weight="800" text-anchor="middle" y="81">Midnight Blizzard / APT29</text>
+<text fill="#be185d" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="600" text-anchor="middle" y="105">Nation-State Cluster #492</text>
+</g>
+<!-- SELECTED NODE: cdn-update.netra-bypass.xyz -->
+<g class="cursor-pointer" id="node-selected-domain" transform="translate(960, 270)">
+<!-- Vibrant Multi-halo Focus in Light Theme -->
+<circle class="animate-spin" fill="none" opacity="0.75" r="60" stroke="#0284c7" stroke-dasharray="5,3" stroke-width="2" style="animation-duration: 12s;"></circle>
+<circle fill="#e0f2fe" filter="url(#glow-cyan-light)" opacity="0.5" r="48"></circle>
+<circle fill="#ffffff" filter="url(#card-shadow)" r="36" stroke="#0284c7" stroke-width="2.5"></circle>
+<rect fill="#bae6fd" height="36" rx="8" width="36" x="-18" y="-18"></rect>
+<text fill="#0369a1" font-family="'Material Symbols Outlined'" font-size="20" text-anchor="middle" y="6">public</text>
+<!-- Active Selection Rings -->
+<rect fill="#ffffff" filter="url(#card-shadow)" height="28" rx="14" stroke="#0ea5e9" stroke-width="1.8" width="194" x="-97" y="50"></rect>
+<text fill="#0c4a6e" font-family="'JetBrains Mono'" font-size="11" font-weight="700" text-anchor="middle" y="68">cdn-update.netra-bypass.xyz</text>
+<circle class="animate-ping" cx="80" cy="64" fill="#f43f5e" r="4"></circle>
+<circle cx="80" cy="64" fill="#f43f5e" r="3"></circle>
+<text fill="#0284c7" font-family="'Plus Jakarta Sans'" font-size="10" font-weight="700" text-anchor="middle" y="92">Fast-Flux Phishing FQDN</text>
+</g>
+</g>
+</svg>
+</div>
+<!-- FLOATING TOP BAR: Graph Studio Title, Cluster Metadata & Control HUD -->
+<div class="relative z-30 pt-4 px-space-md lg:px-space-xl flex flex-col gap-3 pointer-events-none">
+<div class="w-full flex flex-wrap items-center justify-between gap-4 pointer-events-auto">
+<!-- Studio Identification & Active Cluster Pill -->
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-3 bg-white/90 backdrop-blur-xl px-4 py-2.5 rounded-2xl border border-slate-200/90 shadow-sm shadow-purple-500/5 glow-card">
+<div class="w-9 h-9 rounded-xl bg-purple-50 border border-purple-200/70 flex items-center justify-center text-primary shadow-xs">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-slate-900 font-extrabold tracking-tight">Threat Intelligence Graph Studio</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700 tracking-wide border border-purple-200">CANVAS LIVE</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-slate-500">Active Cluster:</span>
+<span class="font-label-sm text-label-sm text-pink-600 font-bold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-pink-500 inline-block animate-pulse"></span>
+                    Midnight Blizzard / APT29 Corridors (Cluster #492)
+                  </span>
+</div>
+</div>
+</div>
+<!-- Quick Telemetry Stamp -->
+<div class="hidden xl:flex items-center gap-4 bg-white/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm text-slate-600 font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5 text-slate-900">
+<span class="material-symbols-outlined text-pink-600 text-[16px]">bubble_chart</span>
+<span class="font-bold">28 Nodes</span>
+</div>
+<div class="w-[1px] h-3.5 bg-slate-200"></div>
+<div class="flex items-center gap-1.5 text-slate-900">
+<span class="material-symbols-outlined text-sky-600 text-[16px]">timeline</span>
+<span class="font-bold">47 Relationships</span>
+</div>
+<div class="w-[1px] h-3.5 bg-slate-200"></div>
+<div class="flex items-center gap-1.5 text-rose-600 font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+                Critical Severity (CVSS 9.4)
+              </div>
+</div>
+</div>
+<!-- Graph Operations Toolbar Floating Dock -->
+<div class="flex items-center gap-2 bg-white/90 backdrop-blur-2xl p-1.5 rounded-2xl border border-slate-200/90 shadow-sm shadow-purple-500/10">
+<!-- Zoom Controls -->
+<div class="flex items-center bg-slate-100/90 rounded-xl p-0.5 border border-slate-200/60">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" title="Zoom In" type="button">
+<span class="material-symbols-outlined text-[18px]">zoom_in</span>
+</button>
+<span class="font-label-sm text-label-sm font-bold px-2 text-purple-700" id="zoom-level">100%</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" title="Zoom Out" type="button">
+<span class="material-symbols-outlined text-[18px]">zoom_out</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" title="Center View" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_center_focus</span>
+</button>
+</div>
+<div class="w-[1px] h-6 bg-slate-200"></div>
+<!-- Physics Toggle Button -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 font-label-sm text-label-sm font-bold transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] animate-spin" style="animation-duration: 8s;">sync</span>
+<span>Physics: ON</span>
+</button>
+<!-- Layout Selector Dropdown -->
+<div class="relative flex items-center">
+<select class="bg-slate-50 border border-slate-200 text-slate-800 font-label-sm text-label-sm py-1.5 pl-3 pr-8 rounded-xl appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500">
+<option selected="">Force-Directed Layout</option>
+<option>Hierarchical Tree</option>
+<option>Radial Concentric</option>
+<option>Chord / Ring Dependency</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-slate-500 pointer-events-none absolute right-2">expand_more</span>
+</div>
+<!-- Hop Distance Slider Pill -->
+<div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1 rounded-xl">
+<span class="font-label-sm text-label-sm text-slate-500 font-medium">Hops:</span>
+<span class="font-label-sm text-label-sm text-pink-600 font-bold">2</span>
+<input class="w-16 accent-purple-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg" max="4" min="1" type="range" value="2"/>
+</div>
+<div class="w-[1px] h-6 bg-slate-200"></div>
+<!-- Export Action Button -->
+<button class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-label-sm text-label-sm font-bold shadow-sm shadow-purple-600/25 hover:brightness-105 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export (JSON / SVG)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- FLOATING LEFT PALETTE: Legend, Layer Toggles & Query Scope -->
+<div class="absolute left-6 top-32 z-20 w-72 flex flex-col gap-3 pointer-events-auto">
+<!-- Palette Wrapper Card -->
+<div class="bg-white/90 backdrop-blur-2xl p-space-md rounded-2xl border border-slate-200/90 shadow-md shadow-purple-500/5 flex flex-col gap-4 glow-card">
+<!-- Palette Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">layers</span>
+<span class="font-headline-sm text-headline-sm text-slate-900 font-bold text-sm">Node Legend &amp; Layers</span>
+</div>
+<span class="font-label-sm text-label-sm text-slate-500">5 Visible</span>
+</div>
+<!-- Legend Items -->
+<div class="flex flex-col gap-2">
+<!-- Threat Actors -->
+<div class="flex items-center justify-between group cursor-pointer hover:bg-slate-50 p-1.5 rounded-xl transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="w-3.5 h-3.5 rounded-full bg-pink-500 flex items-center justify-center ring-4 ring-pink-100 shadow-sm"></span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-slate-900 font-semibold">Threat Actors</span>
+<span class="text-[10px] text-slate-500">Midnight Blizzard, APT28</span>
+</div>
+</div>
+<input checked="" class="accent-pink-600 h-4 w-4 rounded cursor-pointer" type="checkbox"/>
+</div>
+<!-- C2 Beacons -->
+<div class="flex items-center justify-between group cursor-pointer hover:bg-slate-50 p-1.5 rounded-xl transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="w-3.5 h-3.5 rounded-full bg-purple-600 flex items-center justify-center ring-4 ring-purple-100 shadow-sm"></span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-slate-900 font-semibold">C2 Infrastructure</span>
+<span class="text-[10px] text-slate-500">Direct beacons &amp; staged IPs</span>
+</div>
+</div>
+<input checked="" class="accent-purple-600 h-4 w-4 rounded cursor-pointer" type="checkbox"/>
+</div>
+<!-- Phishing & Lookalike Domains -->
+<div class="flex items-center justify-between group cursor-pointer hover:bg-slate-50 p-1.5 rounded-xl transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="w-3.5 h-3.5 rounded-full bg-sky-500 flex items-center justify-center ring-4 ring-sky-100 shadow-sm"></span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-slate-900 font-semibold">Phishing Domains</span>
+<span class="text-[10px] text-slate-500">Typosquats, Netra mimics</span>
+</div>
+</div>
+<input checked="" class="accent-sky-600 h-4 w-4 rounded cursor-pointer" type="checkbox"/>
+</div>
+<!-- Malware Hashes & Payloads -->
+<div class="flex items-center justify-between group cursor-pointer hover:bg-slate-50 p-1.5 rounded-xl transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="w-3.5 h-3.5 rounded-full bg-pink-300 flex items-center justify-center ring-4 ring-pink-100"></span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-slate-900 font-semibold">Malware Hashes</span>
+<span class="text-[10px] text-slate-500">SHA256, Cobalt payloads</span>
+</div>
+</div>
+<input checked="" class="accent-pink-400 h-4 w-4 rounded cursor-pointer" type="checkbox"/>
+</div>
+<!-- Victims & Assets -->
+<div class="flex items-center justify-between group cursor-pointer hover:bg-slate-50 p-1.5 rounded-xl transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="w-3.5 h-3.5 rounded-full bg-rose-500 flex items-center justify-center ring-4 ring-rose-100 shadow-sm"></span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-slate-900 font-semibold">Victim Endpoints</span>
+<span class="text-[10px] text-slate-500">FinTech gateways &amp; datastores</span>
+</div>
+</div>
+<input checked="" class="accent-rose-600 h-4 w-4 rounded cursor-pointer" type="checkbox"/>
+</div>
+</div>
+<!-- Quick Toggles / Filters Divider -->
+<div class="pt-2 bg-slate-50 border border-slate-200/80 p-2.5 rounded-xl flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-slate-500 font-bold uppercase tracking-wider text-[9px]">Edge Relationship Filter</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 border border-sky-200 text-sky-700 cursor-pointer hover:bg-sky-100">RESOLVES_TO</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pink-50 border border-pink-200 text-pink-700 cursor-pointer hover:bg-pink-100">OPERATED_BY</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 border border-rose-200 text-rose-700 cursor-pointer hover:bg-rose-100">TARGETS</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-50 border border-purple-200 text-purple-700 cursor-pointer hover:bg-purple-100">BEACONS_TO</span>
+</div>
+</div>
+<!-- AI Graph Insight Snippet -->
+<div class="bg-purple-50/70 border border-purple-100 p-3 rounded-xl flex gap-2.5 items-start">
+<span class="material-symbols-outlined text-purple-600 text-[18px] shrink-0 mt-0.5">smart_toy</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-slate-900 font-bold">NetraBot Topological Note</span>
+<p class="font-body-sm text-body-sm text-slate-600 text-[11px] leading-relaxed">
+                Cluster #492 displays dynamic Fast-Flux DNS shifting every 90 seconds. Node <code class="text-sky-700 font-mono font-bold">cdn-update</code> is the active pivot bridge.
+              </p>
+</div>
+</div>
+</div>
+<!-- Cluster Threat Meter Card -->
+<div class="bg-white/90 backdrop-blur-2xl p-3.5 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between glow-card">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center">
+<!-- Inline Threat Dial SVG -->
+<svg class="w-8 h-8 -rotate-90" viewbox="0 0 36 36">
+<path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e2e8f0" stroke-width="3"></path>
+<path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#f43f5e" stroke-dasharray="94, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-rose-600 font-extrabold">Active Exfiltration Alert</span>
+<span class="text-[10px] text-slate-500">3 payloads dispatched in last 12m</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-rose-500 text-[20px] animate-bounce">warning</span>
+</div>
+</div>
+<!-- FLOATING RIGHT ENTITY DRAWER / INSPECTOR: Selected Node -->
+<aside class="absolute right-6 top-32 z-20 w-[420px] max-h-[calc(100vh-170px)] overflow-y-auto pointer-events-auto flex flex-col gap-3">
+<!-- Main Node Inspector Card -->
+<div class="bg-white/92 backdrop-blur-2xl p-space-md rounded-2xl border border-purple-100 shadow-xl shadow-purple-500/10 flex flex-col gap-4 glow-card">
+<!-- Drawer Header with Close & State -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[22px]">public</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-rose-50 border border-rose-200 text-rose-700 uppercase tracking-wider">Malicious FQDN</span>
+<span class="text-[11px] text-slate-500 font-mono">ASN: 13335</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-slate-900 font-bold break-all">cdn-update.netra-bypass.xyz</span>
+</div>
+</div>
+<button class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<!-- Quick Metrics Ribbon -->
+<div class="grid grid-cols-3 gap-2 bg-slate-50 border border-slate-200/80 p-2.5 rounded-xl">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 font-medium">Threat Score</span>
+<span class="font-headline-sm text-headline-sm text-rose-600 font-extrabold">98<span class="text-[12px] text-slate-400 font-normal">/100</span></span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 font-medium">TTL Horizon</span>
+<span class="font-headline-sm text-headline-sm text-sky-600 font-bold">120s</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 font-medium">First Seen</span>
+<span class="font-headline-sm text-headline-sm text-slate-900 font-bold">2.4h ago</span>
+</div>
+</div>
+<!-- Registrar & Infrastructure Meta Block -->
+<div class="flex flex-col gap-2 bg-white border border-slate-200 p-3 rounded-xl font-body-sm text-body-sm shadow-xs">
+<div class="flex items-center justify-between text-[11px]">
+<span class="text-slate-500">Registrar:</span>
+<span class="text-slate-900 font-semibold">NiceNIC International Group</span>
+</div>
+<div class="flex items-center justify-between text-[11px]">
+<span class="text-slate-500">Registration Date:</span>
+<span class="text-slate-900 font-semibold font-mono">2025-05-11 03:14 UTC</span>
+</div>
+<div class="flex items-center justify-between text-[11px]">
+<span class="text-slate-500">Geo Location:</span>
+<span class="text-slate-900 font-semibold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-pink-500 inline-block"></span>
+                Seychelles (Proxy Shielded)
+              </span>
+</div>
+<div class="flex items-center justify-between text-[11px]">
+<span class="text-slate-500">SSL Fingerprint:</span>
+<span class="text-purple-700 font-mono text-[10px]">7f:8c:3a:91:e2...d0</span>
+</div>
+</div>
+<!-- Passive DNS Resolution History Table -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-900 font-bold uppercase tracking-wider text-[10px]">Passive DNS Resolution History</span>
+<span class="text-[10px] text-sky-600 cursor-pointer hover:underline font-semibold">Full Feed</span>
+</div>
+<div class="overflow-x-auto rounded-xl bg-slate-50 border border-slate-200/80">
+<table class="w-full text-left font-body-sm text-body-sm text-[11px]">
+<thead>
+<tr class="text-slate-500 text-[10px] uppercase bg-slate-100/70 border-b border-slate-200/60">
+<th class="py-1.5 px-2.5 font-semibold">Resolved IP</th>
+<th class="py-1.5 px-2 font-semibold">ASN / Provider</th>
+<th class="py-1.5 px-2.5 text-right font-semibold">Timestamp</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-slate-700">
+<tr class="hover:bg-purple-50/40 transition-colors">
+<td class="py-2 px-2.5 font-mono text-purple-700 font-bold">194.26.29.112</td>
+<td class="py-2 px-2 text-slate-600">HostRoyale NL</td>
+<td class="py-2 px-2.5 text-right text-emerald-600 font-bold text-[10px]">Current</td>
+</tr>
+<tr class="hover:bg-purple-50/40 transition-colors">
+<td class="py-2 px-2.5 font-mono text-slate-800 font-semibold">185.220.101.4</td>
+<td class="py-2 px-2 text-slate-600">M247 Global</td>
+<td class="py-2 px-2.5 text-right text-slate-500 text-[10px]">2h ago</td>
+</tr>
+<tr class="hover:bg-purple-50/40 transition-colors">
+<td class="py-2 px-2.5 font-mono text-slate-800 font-semibold">91.240.118.17</td>
+<td class="py-2 px-2 text-slate-600">PQ Hosting MD</td>
+<td class="py-2 px-2.5 text-right text-slate-500 text-[10px]">6h ago</td>
+</tr>
+<tr class="hover:bg-purple-50/40 transition-colors">
+<td class="py-2 px-2.5 font-mono text-slate-800 font-semibold">45.154.255.89</td>
+<td class="py-2 px-2 text-slate-600">Vultr Anycast</td>
+<td class="py-2 px-2.5 text-right text-slate-500 text-[10px]">14h ago</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Connected Entities In Current Hop -->
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-slate-900 font-bold uppercase tracking-wider text-[10px]">Direct Topological Neighbors (3)</span>
+<div class="flex flex-col gap-1.5">
+<!-- Actor Neighbor -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/70 hover:bg-purple-50/50 transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">skull</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-900 font-bold text-[11px]">Midnight Blizzard (APT29)</span>
+<span class="text-[9px] text-slate-500">Attribution Link (Confidence: 94%)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-slate-400">arrow_forward</span>
+</div>
+<!-- FinTech Ingress Neighbor -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/70 hover:bg-rose-50/50 transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">account_balance</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-900 font-bold text-[11px]">api.apexpay.int</span>
+<span class="text-[9px] text-rose-600 font-medium">Inbound Phish Recon Detected</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-slate-400">arrow_forward</span>
+</div>
+<!-- C2 Direct Pipe -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/70 hover:bg-purple-50/50 transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">dns</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-900 font-bold text-[11px]">194.26.29.112</span>
+<span class="text-[9px] text-slate-500">Current Primary A-Record Target</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-slate-400">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Tactical Action Bar -->
+<div class="flex flex-col gap-2 pt-1">
+<button class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-label-md text-label-md font-bold shadow-md shadow-rose-600/20 active:scale-[0.99] transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+<span>Isolate in DNS Firewall</span>
+</button>
+<div class="grid grid-cols-2 gap-2">
+<button class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white border border-slate-200 hover:bg-pink-50 hover:border-pink-200 text-slate-800 font-label-sm text-label-sm font-semibold transition-colors shadow-xs" type="button">
+<span class="material-symbols-outlined text-[16px] text-pink-600">share</span>
+<span>Pivot Graph</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white border border-slate-200 hover:bg-purple-50 hover:border-purple-200 text-slate-800 font-label-sm text-label-sm font-semibold transition-colors shadow-xs" type="button">
+<span class="material-symbols-outlined text-[16px] text-purple-600">description</span>
+<span>Gen AI Brief</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Live Telemetry Streamlet in Drawer -->
+<div class="bg-white/90 backdrop-blur-xl p-3 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between text-[11px] text-slate-600">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>DNS Query Sniffer: <span class="text-slate-900 font-bold">14 queries/sec</span></span>
+</div>
+<span class="font-mono text-purple-700 text-[10px] font-bold">EDNS0 Enabled</span>
+</div>
+</aside>
+<!-- BOTTOM FLOATING HUD: Live Graph Coordinates & Node Traversal Indicator -->
+<div class="absolute bottom-6 left-6 z-20 flex items-center gap-3 pointer-events-auto">
+<div class="flex items-center gap-3 bg-white/90 backdrop-blur-xl px-4 py-2 rounded-2xl border border-slate-200 shadow-sm shadow-purple-500/5 text-slate-600 font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] uppercase font-bold text-slate-400">Cursor X:Y:</span>
+<span class="font-mono text-slate-900 text-[11px] font-bold" id="hud-coords">960, 270</span>
+</div>
+<div class="w-[1px] h-3.5 bg-slate-200"></div>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] uppercase font-bold text-slate-400">Graph Engine:</span>
+<span class="font-mono text-purple-700 text-[11px] font-bold">Netra-Force-v2.1</span>
+</div>
+<div class="w-[1px] h-3.5 bg-slate-200"></div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-pink-600 text-[16px]">lock_reset</span>
+<span class="text-pink-600 font-bold text-[11px]">Deterministic Seed #492</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FLOATING NETRABOT COPILOT (BOTTOM RIGHT) -->
+<div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200 shadow-lg shadow-purple-500/10">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-slate-900">NetraBot Copilot</span>
+<span class="text-[10px] text-slate-500 font-medium">Ready to assist triage</span>
+</div>
+</div>
+<button class="group relative w-14 h-14 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center shadow-lg shadow-pink-500/30 hover:scale-105 transition-transform" type="button">
+<span class="material-symbols-outlined text-white text-[26px] group-hover:rotate-12 transition-transform">pest_control</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-sky-500 flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-white text-[10px] font-bold">smart_toy</span>
+</span>
+</button>
+</div>
+<!-- LIGHT THEMED FOOTER -->
+<footer class="w-full bg-white border-t border-slate-200 py-8 mt-12 relative z-10">
+<div class="max-w-7xl mx-auto px-space-gutter flex flex-col md:flex-row items-center justify-between gap-space-sm text-slate-500">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-slate-900 font-bold">Threat Netra</span>
+<span class="font-body-sm text-body-sm">— Threat Intelligence Platform · Ctrl Cuties</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-label-sm text-label-sm text-purple-700 font-semibold">Analyst Review Required</span>
+<span class="text-slate-300">•</span>
+<span class="font-body-sm text-body-sm">Ctrl Cuties · Avishkar'26</span>
+</div>
+</div>
+</footer>
+<!-- Micro-interactions Script -->
+<script>
+    (function() {
+      // Dynamic cursor coordinate tracking over graph viewport
+      const viewport = document.getElementById('graph-viewport');
+      const coordsDisplay = document.getElementById('hud-coords');
+
+      if (viewport && coordsDisplay) {
+        viewport.addEventListener('mousemove', function(e) {
+          const rect = viewport.getBoundingClientRect();
+          const x = Math.round(e.clientX - rect.left);
+          const y = Math.round(e.clientY - rect.top);
+          coordsDisplay.textContent = x + ', ' + y;
+        });
+      }
+
+      // Quick zoom simulation
+      let zoom = 100;
+      const zoomText = document.getElementById('zoom-level');
+      const zoomButtons = document.querySelectorAll('button[title^="Zoom"]');
+
+      zoomButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          if (this.title === 'Zoom In' && zoom < 180) {
+            zoom += 15;
+          } else if (this.title === 'Zoom Out' && zoom > 40) {
+            zoom -= 15;
+          }
+          if (zoomText) zoomText.textContent = zoom + '%';
+        });
+      });
+    })();
+  </script>
+<script src="/assets/threat-netra.js" defer></script></body></html>
+

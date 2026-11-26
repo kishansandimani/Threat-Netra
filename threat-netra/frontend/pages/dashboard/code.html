@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>  <link rel="stylesheet" href="/assets/content-cleanup.css">
+</head><body class="bg-[#faf8ff] font-body-md text-slate-800 antialiased selection:bg-purple-200 selection:text-purple-900 min-h-screen relative overflow-x-hidden"><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-tertiary-fixed": "#001e2f",
+          "background": "#faf8ff",
+          "on-primary-container": "#ede0ff",
+          "on-tertiary": "#ffffff",
+          "secondary-container": "#fd56a7",
+          "on-tertiary-fixed-variant": "#004c6e",
+          "tertiary-container": "#006d9c",
+          "on-primary-fixed": "#25005a",
+          "secondary-fixed-dim": "#ffb0cd",
+          "surface-bright": "#faf8ff",
+          "surface-container-highest": "#dae2fd",
+          "surface-container": "#eaedff",
+          "on-primary": "#ffffff",
+          "primary-container": "#7c3aed",
+          "surface-tint": "#732ee4",
+          "on-error-container": "#93000a",
+          "on-surface": "#131b2e",
+          "primary-fixed": "#eaddff",
+          "primary-fixed-dim": "#d2bbff",
+          "secondary-fixed": "#ffd9e4",
+          "surface-variant": "#dae2fd",
+          "outline-variant": "#ccc3d8",
+          "inverse-primary": "#d2bbff",
+          "tertiary": "#005479",
+          "on-secondary-container": "#600037",
+          "on-secondary-fixed": "#3e0022",
+          "tertiary-fixed-dim": "#89ceff",
+          "primary": "#630ed4",
+          "surface-container-low": "#f2f3ff",
+          "on-tertiary-container": "#cfe9ff",
+          "tertiary-fixed": "#c9e6ff",
+          "surface": "#faf8ff",
+          "error-container": "#ffdad6",
+          "outline": "#7b7487",
+          "on-surface-variant": "#4a4455",
+          "on-background": "#131b2e",
+          "inverse-surface": "#283044",
+          "on-secondary": "#ffffff",
+          "surface-container-lowest": "#ffffff",
+          "secondary": "#b4136d",
+          "surface-container-high": "#e2e7ff",
+          "on-error": "#ffffff",
+          "surface-dim": "#d2d9f4",
+          "on-secondary-fixed-variant": "#8c0053",
+          "inverse-on-surface": "#eef0ff",
+          "error": "#ba1a1a",
+          "on-primary-fixed-variant": "#5a00c6"
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        spacing: {
+          "margin": "1rem",
+          "space-md": "1rem",
+          "gutter": "1.25rem",
+          "margin-tablet": "2rem",
+          "space-xs": "0.25rem",
+          "gutter-desktop": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "margin-desktop": "2.5rem",
+          "space-xl": "2.5rem"
+        },
+        fontFamily: {
+          "headline-lg": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "label-lg": ["JetBrains Mono"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-xl-mobile": ["Plus Jakarta Sans"],
+          "headline-lg-mobile": ["Plus Jakarta Sans"],
+          "label-md": ["JetBrains Mono"],
+          "label-sm": ["JetBrains Mono"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+/* Iridescent Card & Floating Mascot Animations */
+.glow-card {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  position: relative;
+}
+.glow-card:hover {
+  border-color: rgba(168, 85, 247, 0.45) !important;
+  box-shadow: 0 14px 34px -4px rgba(124, 58, 237, 0.12), 0 0 20px rgba(244, 114, 182, 0.15) !important;
+  transform: translateY(-2px);
+}
+.glow-card-danger:hover {
+  border-color: rgba(244, 63, 94, 0.45) !important;
+  box-shadow: 0 14px 34px -4px rgba(244, 63, 94, 0.16), 0 0 20px rgba(168, 85, 247, 0.12) !important;
+  transform: translateY(-2px);
+}
+.spotlight-card { position: relative; overflow: hidden; }
+.spotlight-card::before { 
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; 
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+  background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(192, 132, 252, 0.15), rgba(244, 114, 182, 0.1) 40%, transparent 75%); 
+  z-index: 1; border-radius: inherit; 
+}
+.spotlight-card:hover::before { opacity: 1; }
+
+/* Kawaii Floating Keyframes */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+@keyframes float-subtle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(-1.5deg); }
+}
+@keyframes pulse-kawaii {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 0.9; transform: scale(1.2) rotate(45deg); }
+}
+@keyframes heart-drift {
+  0% { transform: translateY(0px) scale(0.9); opacity: 0.6; }
+  50% { transform: translateY(-16px) scale(1.05); opacity: 0.9; }
+  100% { transform: translateY(0px) scale(0.9); opacity: 0.6; }
+}
+
+.animate-float-kitty { animation: float-gentle 4.2s ease-in-out infinite; }
+.animate-float-shield { animation: float-gentle 5s ease-in-out infinite 0.7s; }
+.animate-float-bug { animation: float-gentle 3.8s ease-in-out infinite 1.4s; }
+.animate-float-key { animation: float-gentle 4.6s ease-in-out infinite 2.1s; }
+.animate-float-penguin { animation: float-gentle 4.8s ease-in-out infinite 0.3s; }
+.animate-star-twinkle { animation: star-twinkle 3s ease-in-out infinite; }
+.animate-heart-drift { animation: heart-drift 6s ease-in-out infinite; }
+
+/* Mascot interactive bounce */
+.mascot-btn {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  user-select: none;
+}
+.mascot-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+.mascot-btn:active {
+  transform: scale(0.92) rotate(-3deg);
+}
+
+/* Floating sparkle burst element */
+.sparkle-pop {
+  position: absolute;
+  pointer-events: none;
+  animation: sparkle-fade 0.8s ease-out forwards;
+}
+@keyframes sparkle-fade {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+  100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -30px)) scale(1.3); }
+}
+
+/* Prismatic Glass Outline */
+.prismatic-border {
+  background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248, 250, 252, 0.9));
+  box-shadow: 0 4px 20px -2px rgba(168, 85, 247, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+</style>
+<!-- AMBIENT DELIGHT BACKGROUND ANIMATION LAYER -->
+<div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+<div class="absolute -top-32 -left-20 w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-purple-300/35 to-pink-200/40 blur-3xl"></div>
+<div class="absolute top-1/4 -right-24 w-[650px] h-[650px] rounded-full bg-gradient-to-bl from-pink-200/40 via-purple-100/30 to-sky-100/40 blur-3xl"></div>
+<div class="absolute -bottom-24 left-1/4 w-[550px] h-[550px] rounded-full bg-sky-200/35 blur-3xl"></div>
+<div class="absolute top-2/3 right-1/3 w-[400px] h-[400px] rounded-full bg-violet-200/30 blur-3xl"></div>
+<!-- Ambient Floating Stardust Crosses & Kawaii Symbols -->
+<div class="absolute top-28 left-[8%] text-purple-300 text-lg animate-star-twinkle select-none">✦</div>
+<div class="absolute top-44 right-[12%] text-pink-300 text-base animate-star-twinkle select-none" style="animation-delay: 1.2s">✨</div>
+<div class="absolute top-96 left-[3%] text-pink-400/70 text-sm animate-heart-drift select-none">💖</div>
+<div class="absolute top-[520px] right-[4%] text-violet-300 text-xl animate-star-twinkle select-none" style="animation-delay: 0.8s">✦</div>
+<div class="absolute bottom-40 left-[10%] text-sky-300 text-lg animate-star-twinkle select-none" style="animation-delay: 2.1s">✧</div>
+<div class="absolute bottom-60 right-[15%] text-pink-300/80 text-sm animate-heart-drift select-none" style="animation-delay: 2.5s">🌸</div>
+<div class="absolute top-[780px] left-[15%] text-purple-400 text-xs animate-star-twinkle select-none" style="animation-delay: 1.8s">✦</div>
+<!-- Subtle Prismatic Overlay -->
+<div class="absolute inset-0 bg-gradient-to-b from-white/30 via-purple-50/15 to-white/50"></div>
+</div>
+<!-- FIXED TOP HEADER -->
+<header class="fixed top-0 left-0 right-0 z-50 px-space-md py-space-sm"><div class="h-20 w-full max-w-[1600px] mx-auto px-space-lg bg-white/85 backdrop-blur-2xl rounded-2xl border border-slate-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg shrink-0"><div class="flex items-center gap-space-sm group cursor-pointer"><div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200/60 flex items-center justify-center shadow-sm shadow-purple-500/10 group-hover:scale-105 transition-transform"><span class="material-symbols-outlined text-primary text-[24px]">security</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-slate-900 tracking-tight font-extrabold">Threat Netra</span><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-pink-50 text-pink-700 border border-pink-200/70 tracking-wider uppercase">v2.4</span></div><span class="font-label-sm text-label-sm text-pink-600 font-semibold flex items-center gap-1">by Ctrl Cuties <span class="text-[11px]">🌸</span></span></div></div><nav class="hidden xl:flex items-center gap-1 bg-slate-100/80 p-1.5 rounded-xl border border-slate-200/60"><a aria-current="page" class="px-space-md py-1.5 rounded-lg transition-colors bg-primary text-white font-label-md text-label-md font-semibold shadow-sm shadow-purple-600/30" data-path="overview" href="../dashboard/code.html">Overview</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="threat-explorer" href="../explorer/code.html">Threat Explorer</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="threat-graph" href="../graph/code.html">Threat Graph</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="potential-clusters" href="../clusters/code.html">Potential Clusters</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="ai-reports" href="../reports/code.html">AI Reports</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="feed-monitor" href="../feed-monitor/code.html">Feed Monitor</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-slate-600 hover:text-slate-900 hover:bg-white transition-colors" data-path="settings" href="../settings/code.html">Settings</a></nav></div><div class="flex items-center gap-space-sm shrink-0"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span><span class="font-label-sm text-label-sm text-emerald-700 font-semibold">Demo Content • Not Live</span></div><button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-pink-300 text-pink-600 hover:text-pink-700 transition-all font-label-sm text-label-sm shadow-sm active:scale-95" type="button"><span class="material-symbols-outlined text-[16px]">volume_up</span><span class="hidden sm:inline font-bold">Audio: ON</span></button><button class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-md shadow-purple-600/25 transition-all active:scale-95" type="button"><span class="material-symbols-outlined text-[18px]">graphic_eq</span><span class="font-label-sm text-label-sm font-bold">Voice HUD</span><span class="hidden lg:inline text-[10px] uppercase font-bold opacity-90 pl-1">Netra, scan</span></button><div class="h-6 w-[1px] bg-slate-200 mx-0.5 hidden sm:block"></div><div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center ring-2 ring-purple-100 shadow-sm cursor-pointer hover:scale-105 transition-transform"><span class="material-symbols-outlined text-white text-[18px]">person</span></div></div></div></header>
+<div role="status" id="demo-content-notice" aria-label="Demo content notice" style="position:fixed;right:16px;top:88px;z-index:49;padding:6px 10px;border:1px solid #f59e0b;border-radius:9999px;background:rgba(255,251,235,.97);color:#92400e;font:600 11px/1.2 ui-monospace,monospace;box-shadow:0 2px 8px rgba(15,23,42,.08)">DEMO DATA · Illustrative only · Not live intelligence</div>
+<main class="w-full pt-20 bg-transparent min-h-[calc(100vh-140px)] relative z-10"><div class="flex flex-col w-full px-space-md lg:px-space-xl pb-space-xl gap-space-lg max-w-[1600px] mx-auto mt-6">
+<!-- TOP SECTION / RADAR COCKPIT HEADER WITH BIT-KITTY MASCOT COMPANION -->
+<div class="relative overflow-hidden rounded-2xl bg-white/90 backdrop-blur-2xl p-space-lg shadow-md border border-slate-200/90 shadow-purple-500/5 prismatic-border">
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-gradient-to-br from-purple-200/40 via-pink-100/30 to-transparent blur-3xl pointer-events-none"></div>
+<div class="absolute left-1/3 -bottom-20 w-72 h-72 rounded-full bg-sky-100/40 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex flex-wrap items-center gap-space-sm mb-1">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-50 border border-pink-200/80 text-pink-700 font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-pink-500 animate-pulse"></span>
+        Velvet Engine v4.2 Active
+      </div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200/80 text-purple-700 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+        Neural Heuristics 99.8%
+      </div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 font-label-sm text-label-sm font-semibold">
+<span class="text-slate-800 font-bold">TACTICAL</span>
+<span class="text-slate-400">/</span>
+<span>RADAR-01</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<h1 class="font-headline-xl text-headline-xl text-slate-900 font-extrabold tracking-tight">Threat Netra Radar</h1>
+<!-- Embedded Mascot: Bit-Kitty Badge -->
+<div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200/80 shadow-xs cursor-pointer mascot-btn" onclick="triggerMascotQuote('kitty', event)" title="Click to interact with Bit-Kitty!">
+<span class="text-[16px] animate-bounce">🐱</span>
+<span class="font-label-sm text-label-sm font-bold text-pink-600" id="kitty-speech-badge">Bit-Kitty: All Safe! 💖</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-slate-600 leading-relaxed">
+      Automated telemetry triage, real-time cybernetic honeypots, and cognitive cluster neutralization tailored for high-efficacy defense.
+    </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-md shrink-0">
+<!-- Live Global Feeds counter -->
+<div class="flex items-center gap-3 px-space-md py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600">
+<span class="material-symbols-outlined text-[22px]">satellite_alt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-500 uppercase tracking-wider font-semibold">Global Ingestion</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-sm text-headline-sm text-slate-900 font-extrabold" id="feed-counter">1,384</span>
+<span class="font-label-sm text-label-sm text-sky-600 font-semibold">/ sec</span>
+</div>
+</div>
+</div>
+<!-- Synthesizer Alert Button -->
+<button class="group flex items-center gap-2 px-space-md py-3 rounded-xl bg-white hover:bg-pink-50 border border-slate-200 hover:border-pink-300 text-pink-600 transition-all shadow-sm active:scale-95 font-label-md text-label-md font-bold" id="synth-alert-btn" type="button">
+<span class="material-symbols-outlined text-[20px] group-hover:animate-bounce">campaign</span>
+<span>Test Alert Sound</span>
+</button>
+<!-- Consult Sentinel Gradient Button -->
+<button class="flex items-center gap-2 px-space-lg py-3 rounded-xl bg-gradient-to-r from-purple-600 via-purple-700 to-pink-600 hover:brightness-105 text-white shadow-md shadow-purple-600/30 transition-all font-label-md text-label-md font-bold active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+<span>Consult Sentinel</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- MASCOT HIGHLIGHT STRIP: 5 INTERACTIVE CYBER MASCOTS WITH BOUNCY SPEECH -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+<!-- Mascot 1: Bit-Kitty -->
+<div class="mascot-btn cursor-pointer rounded-2xl bg-white/90 backdrop-blur-xl p-3 border border-pink-200/80 shadow-sm flex items-center gap-3 relative group spotlight-card overflow-hidden" onclick="triggerMascotQuote('kitty', event)">
+<div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-pink-400 to-purple-500 flex items-center justify-center text-[22px] shadow-sm shadow-pink-500/20 animate-float-kitty shrink-0">
+      🐱
+    </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm font-bold text-slate-900 truncate">Bit-Kitty</span>
+<span class="text-[10px]">✨</span>
+</div>
+<span class="text-[11px] font-bold text-pink-600 truncate" id="kitty-card-status">All Safe! 💖</span>
+</div>
+</div>
+<!-- Mascot 2: Aegis-Chan -->
+<div class="mascot-btn cursor-pointer rounded-2xl bg-white/90 backdrop-blur-xl p-3 border border-purple-200/80 shadow-sm flex items-center gap-3 relative group spotlight-card overflow-hidden" onclick="triggerMascotQuote('aegis', event)">
+<div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-purple-500 to-indigo-500 flex items-center justify-center text-[22px] shadow-sm shadow-purple-500/20 animate-float-shield shrink-0">
+      🛡️
+    </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm font-bold text-slate-900 truncate">Aegis-Chan</span>
+<span class="text-[10px]">🌸</span>
+</div>
+<span class="text-[11px] font-bold text-purple-600 truncate" id="aegis-card-status">Protected! ✨</span>
+</div>
+</div>
+<!-- Mascot 3: Byte-Bug -->
+<div class="mascot-btn cursor-pointer rounded-2xl bg-white/90 backdrop-blur-xl p-3 border border-pink-200/80 shadow-sm flex items-center gap-3 relative group spotlight-card overflow-hidden" onclick="triggerMascotQuote('bug', event)">
+<div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-rose-400 to-pink-500 flex items-center justify-center text-[22px] shadow-sm shadow-pink-500/20 animate-float-bug shrink-0">
+      🐞
+    </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm font-bold text-slate-900 truncate">Byte-Bug</span>
+<span class="text-[10px]">💫</span>
+</div>
+<span class="text-[11px] font-bold text-rose-600 truncate" id="bug-card-status">Zero Threats! 🌸</span>
+</div>
+</div>
+<!-- Mascot 4: Cookie-Key -->
+<div class="mascot-btn cursor-pointer rounded-2xl bg-white/90 backdrop-blur-xl p-3 border border-amber-200/80 shadow-sm flex items-center gap-3 relative group spotlight-card overflow-hidden" onclick="triggerMascotQuote('key', event)">
+<div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-400 to-pink-500 flex items-center justify-center text-[22px] shadow-sm shadow-amber-500/20 animate-float-key shrink-0">
+      🗝️
+    </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm font-bold text-slate-900 truncate">Cookie-Key</span>
+<span class="text-[10px]">🍪</span>
+</div>
+<span class="text-[11px] font-bold text-amber-600 truncate" id="key-card-status">Passkey Ready! 🗝️</span>
+</div>
+</div>
+<!-- Mascot 5: Ping-Penguin -->
+<div class="col-span-2 sm:col-span-1 mascot-btn cursor-pointer rounded-2xl bg-white/90 backdrop-blur-xl p-3 border border-sky-200/80 shadow-sm flex items-center gap-3 relative group spotlight-card overflow-hidden" onclick="triggerMascotQuote('penguin', event)">
+<div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-sky-400 to-blue-500 flex items-center justify-center text-[22px] shadow-sm shadow-sky-500/20 animate-float-penguin shrink-0">
+      🐧
+    </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm font-bold text-slate-900 truncate">Ping-Penguin</span>
+<span class="text-[10px]">🎧</span>
+</div>
+<span class="text-[11px] font-bold text-sky-600 truncate" id="penguin-card-status">Ping: 0ms ⚡</span>
+</div>
+</div>
+</div>
+<!-- GAMIFICATION HUB BANNER -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Rank & XP Status -->
+<div class="lg:col-span-5 rounded-2xl bg-white/90 backdrop-blur-xl p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between gap-space-md glow-card spotlight-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative w-12 h-12 rounded-xl bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center shadow-md shadow-pink-500/25">
+<span class="material-symbols-outlined text-white text-[26px]">military_tech</span>
+<span class="absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-full bg-sky-500 text-white text-[9px] font-black shadow-sm">28</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-slate-900 font-bold">Cyber Sentinel Elite</span>
+<span class="px-2 py-0.5 rounded-full bg-pink-50 border border-pink-200 text-pink-700 font-label-sm text-label-sm font-bold">Tier 28</span>
+</div>
+<span class="font-body-sm text-body-sm text-slate-500 font-medium">Top 2% Cybernetic Hunters this cycle</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-50 border border-pink-200 text-pink-700">
+<span class="material-symbols-outlined text-[18px] text-pink-600">local_fire_department</span>
+<span class="font-label-sm text-label-sm font-bold">7-Day Streak</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-slate-600 font-medium">XP Progress to Tier 29</span>
+<span class="text-purple-700 font-bold">14,850 / 16,000 XP <span class="text-slate-400 text-[10px] font-normal">(92.8%)</span></span>
+</div>
+<div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden p-0.5 border border-slate-200">
+<div class="h-full rounded-full bg-gradient-to-r from-purple-600 via-pink-500 to-sky-500 transition-all duration-700 shadow-sm" style="width: 92.8%"></div>
+</div>
+<div class="flex justify-between text-[11px] text-slate-500 font-medium">
+<span>+1,150 XP to unlock Neural Mesh Override</span>
+<span class="text-pink-600 font-semibold">Tier 29 Award: Amethyst Badge</span>
+</div>
+</div>
+</div>
+<!-- Daily Hunter Quests -->
+<div class="lg:col-span-4 rounded-2xl bg-white/90 backdrop-blur-xl p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between glow-card spotlight-card">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-pink-600 text-[20px]">target</span>
+<span class="font-headline-sm text-headline-sm text-slate-900 font-bold text-[16px]">Daily Hunter Quests</span>
+</div>
+<span class="font-label-sm text-label-sm text-slate-500 font-medium">Resets in 04h 18m</span>
+</div>
+<div class="space-y-2">
+<!-- Quest 1 -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/60 hover:bg-slate-100/70 transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-pink-600 text-[18px]">radar</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-900 font-semibold">Hunt 3 Lumma C2 IPs</span>
+<span class="text-[11px] text-purple-700 font-bold">+250 XP • 2/3 Finished</span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-label-sm text-label-sm font-bold shadow-sm transition-transform active:scale-95" onclick="triggerQuestReward(this, 250)" type="button">
+            Neutralize
+          </button>
+</div>
+<!-- Quest 2 -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/60 hover:bg-slate-100/70 transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-sky-600 text-[18px]">verified</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-900 font-semibold">Validate 10 OTX Feeds</span>
+<span class="text-[11px] text-emerald-600 font-bold">+100 XP • 10/10 Ready</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-label-sm text-label-sm font-bold">
+            Claimed
+          </span>
+</div>
+<!-- Quest 3 -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/60 hover:bg-slate-100/70 transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-pink-600 text-[18px]">bug_report</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-900 font-semibold">Trap High-Entropy Payload</span>
+<span class="text-[11px] text-pink-600 font-bold">+500 XP • In Sandbox</span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded-lg bg-pink-600 hover:bg-pink-700 text-white font-label-sm text-label-sm font-bold shadow-sm transition-transform active:scale-95" onclick="triggerQuestReward(this, 500)" type="button">
+            Trap Now
+          </button>
+</div>
+</div>
+</div>
+<!-- Squad Leaderboard Widget -->
+<div class="lg:col-span-3 rounded-2xl bg-white/90 backdrop-blur-xl p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between glow-card spotlight-card">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-600 text-[20px]">leaderboard</span>
+<span class="font-headline-sm text-headline-sm text-slate-900 font-bold text-[16px]">Squad Leaderboard</span>
+</div>
+<span class="font-label-sm text-label-sm text-slate-500 font-medium">Weekly</span>
+</div>
+<div class="space-y-2">
+<!-- 1st You -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-purple-50/70 border border-purple-200/80 shadow-xs">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded-full bg-purple-600 text-white font-bold text-[10px] flex items-center justify-center shadow-xs">1</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-900 font-bold flex items-center gap-1">
+                Aria Chen
+                <span class="text-[9px] px-1 rounded bg-purple-200/60 text-purple-800 font-semibold">YOU</span>
+</span>
+<span class="text-[10px] text-slate-500 font-medium">SOC Analyst Lead</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-extrabold text-purple-700">14.8k XP</span>
+</div>
+<!-- 2nd -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/60">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 font-bold text-[10px] flex items-center justify-center">2</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-800 font-semibold">Kai Cyber</span>
+<span class="text-[10px] text-slate-500">Threat Researcher</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-slate-600">13.4k XP</span>
+</div>
+<!-- 3rd -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/60">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 font-bold text-[10px] flex items-center justify-center">3</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-800 font-semibold">Maya Netra</span>
+<span class="text-[10px] text-slate-500">Cloud Sec Ops</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-slate-600">12.1k XP</span>
+</div>
+</div>
+</div>
+</div>
+<!-- METRICS ROW (5 Cards with Mini Sparklines) -->
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-space-md" id="stitch-demo-dashboard-metrics">
+<!-- Metric 1: Total Threats -->
+<div class="rounded-2xl bg-white/90 backdrop-blur-lg p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between hover:bg-white transition-all glow-card glow-card-danger spotlight-card">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 font-semibold">Total Threats</span>
+<span class="w-7 h-7 rounded-lg bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined text-[16px]">security</span>
+</span>
+</div>
+<div class="my-2">
+<div class="font-headline-md text-headline-md text-slate-900 font-extrabold">48,290</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-pink-600 font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+14.2%</span>
+<span class="text-slate-400 font-normal text-[10px]">vs 24h</span>
+</div>
+</div>
+<svg class="w-full h-8 overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 100 24">
+<path class="text-purple-600" d="M0,20 Q15,18 25,12 T50,15 T75,6 T100,2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="text-purple-600/10" d="M0,20 Q15,18 25,12 T50,15 T75,6 T100,2 L100,24 L0,24 Z" fill="currentColor"></path>
+</svg>
+</div>
+<!-- Metric 2: Zero-Days Trapped -->
+<div class="rounded-2xl bg-white/90 backdrop-blur-lg p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between hover:bg-white transition-all glow-card glow-card-danger spotlight-card">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 font-semibold">Zero-Days Trapped</span>
+<span class="w-7 h-7 rounded-lg bg-pink-50 border border-pink-100 flex items-center justify-center text-pink-600">
+<span class="material-symbols-outlined text-[16px]">pest_control</span>
+</span>
+</div>
+<div class="my-2">
+<div class="font-headline-md text-headline-md text-pink-600 font-extrabold">18</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-sky-700 font-bold">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>Zero-Egress Isolation</span>
+</div>
+</div>
+<svg class="w-full h-8 overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 100 24">
+<path class="text-pink-500" d="M0,18 L20,16 L40,20 L60,10 L80,12 L100,4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="text-pink-500/10" d="M0,18 L20,16 L40,20 L60,10 L80,12 L100,4 L100,24 L0,24 Z" fill="currentColor"></path>
+</svg>
+</div>
+<!-- Metric 3: Active IoCs Synced -->
+<div class="rounded-2xl bg-white/90 backdrop-blur-lg p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between hover:bg-white transition-all glow-card glow-card-danger spotlight-card">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 font-semibold">Active IoCs Synced</span>
+<span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600">
+<span class="material-symbols-outlined text-[16px]">hub</span>
+</span>
+</div>
+<div class="my-2">
+<div class="font-headline-md text-headline-md text-slate-900 font-extrabold">126.8k</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-slate-500 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span>Stream Parsed (34s ago)</span>
+</div>
+</div>
+<svg class="w-full h-8 overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 100 24">
+<path class="text-sky-500" d="M0,10 Q25,2 50,14 T100,6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="text-sky-500/10" d="M0,10 Q25,2 50,14 T100,6 L100,24 L0,24 Z" fill="currentColor"></path>
+</svg>
+</div>
+<!-- Metric 4: Mean Triage Time -->
+<div class="rounded-2xl bg-white/90 backdrop-blur-lg p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between hover:bg-white transition-all glow-card spotlight-card">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 font-semibold">Mean Triage Time</span>
+<span class="w-7 h-7 rounded-lg bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+</span>
+</div>
+<div class="my-2">
+<div class="font-headline-md text-headline-md text-slate-900 font-extrabold">1.4s</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-purple-700 font-bold">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>AI Inference Speed</span>
+</div>
+</div>
+<svg class="w-full h-8 overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 100 24">
+<path class="text-purple-500" d="M0,8 L30,12 L50,6 L70,14 L100,4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="text-purple-500/10" d="M0,8 L30,12 L50,6 L70,14 L100,4 L100,24 L0,24 Z" fill="currentColor"></path>
+</svg>
+</div>
+<!-- Metric 5: Defense Integrity -->
+<div class="col-span-2 md:col-span-1 rounded-2xl bg-white/90 backdrop-blur-lg p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between hover:bg-white transition-all glow-card spotlight-card">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-slate-500 font-semibold">Defense Integrity</span>
+<span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+</span>
+</div>
+<div class="my-2">
+<div class="font-headline-md text-headline-md text-emerald-600 font-extrabold">98.6%</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-slate-600 font-bold">
+<span class="material-symbols-outlined text-[14px] text-emerald-500">check_circle</span>
+<span>Policy Optimized</span>
+</div>
+</div>
+<svg class="w-full h-8 overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 100 24">
+<path class="text-emerald-500" d="M0,16 Q30,6 60,8 T100,2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="text-emerald-500/10" d="M0,16 Q30,6 60,8 T100,2 L100,24 L0,24 Z" fill="currentColor"></path>
+</svg>
+</div>
+</div>
+<!-- TWO COLUMN ANALYTICS (Timeline & Risk Triage Donut) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Left Card: Ingestion & Mitigation Timeline -->
+<div class="lg:col-span-8 rounded-2xl bg-white/90 backdrop-blur-xl p-space-lg shadow-sm border border-slate-200/90 flex flex-col justify-between glow-card spotlight-card">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-600 text-[20px]">show_chart</span>
+<h2 class="font-headline-sm text-headline-sm text-slate-900 font-bold">Threat Ingestion &amp; Mitigation Timeline</h2>
+</div>
+<span class="font-body-sm text-body-sm text-slate-500">Continuous telemetry spectrum with cognitive honeypot correlation</span>
+</div>
+<!-- Time Filter Controls -->
+<div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 shrink-0 self-start sm:self-auto">
+<button class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-label-sm text-label-sm transition-colors" type="button">6h</button>
+<button class="px-3 py-1 rounded-lg bg-white text-purple-700 font-label-sm text-label-sm font-bold shadow-xs border border-slate-200/80" type="button">24h</button>
+<button class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-label-sm text-label-sm transition-colors" type="button">7d</button>
+</div>
+</div>
+<!-- Dual Legend -->
+<div class="flex items-center gap-space-lg mb-2">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-pink-500 shadow-sm shadow-pink-500/30"></span>
+<span class="font-label-sm text-label-sm text-slate-600">Gross Ingestion Flux (pkts/s)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-purple-600 shadow-sm shadow-purple-600/30"></span>
+<span class="font-label-sm text-label-sm text-slate-600">Neutralized Counter-Payloads</span>
+</div>
+</div>
+<!-- Responsive Luminous Dual-Curve Wave Chart -->
+<div class="relative w-full h-64 mt-2">
+<svg class="w-full h-full overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 800 240">
+<defs>
+<lineargradient id="purpleGradLight" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#7c3aed" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#7c3aed" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="pinkGradLight" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ec4899" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#ec4899" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="800" y1="60" y2="60"></line>
+<line stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="800" y1="120" y2="120"></line>
+<line stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="800" y1="180" y2="180"></line>
+<!-- Area 1: Ingestion Flux (Pink) -->
+<path d="M0,170 C100,190 160,110 240,130 C320,150 380,80 460,95 C540,110 620,40 700,70 C750,90 780,50 800,45 L800,240 L0,240 Z" fill="url(#pinkGradLight)"></path>
+<path d="M0,170 C100,190 160,110 240,130 C320,150 380,80 460,95 C540,110 620,40 700,70 C750,90 780,50 800,45" stroke="#ec4899" stroke-linecap="round" stroke-width="3"></path>
+<!-- Area 2: Neutralized (Purple) -->
+<path d="M0,195 C110,210 180,160 260,175 C340,190 410,140 490,150 C570,160 640,90 720,115 C760,128 780,95 800,85 L800,240 L0,240 Z" fill="url(#purpleGradLight)"></path>
+<path d="M0,195 C110,210 180,160 260,175 C340,190 410,140 490,150 C570,160 640,90 720,115 C760,128 780,95 800,85" stroke="#7c3aed" stroke-linecap="round" stroke-width="3.5"></path>
+<!-- Interactive Node Anchors -->
+<circle class="cursor-pointer hover:r-7 transition-all" cx="460" cy="95" fill="#ec4899" r="5" stroke="#ffffff" stroke-width="2.5"></circle>
+<circle class="cursor-pointer hover:r-8 transition-all" cx="720" cy="115" fill="#7c3aed" r="6" stroke="#ffffff" stroke-width="2.5"></circle>
+</svg>
+<!-- Dynamic Peak Marker Overlay -->
+<div class="absolute top-10 right-28 px-3 py-1.5 rounded-lg bg-white/95 border border-purple-200/80 shadow-md text-[11px] font-bold text-purple-700 flex items-center gap-1.5 pointer-events-none">
+<span class="w-2 h-2 rounded-full bg-purple-600 animate-ping"></span>
+          Peak Influx: 2.84 GB/s Neutralized
+        </div>
+</div>
+<div class="flex justify-between items-center text-[11px] text-slate-500 pt-2 font-medium">
+<span>00:00 (UTC)</span>
+<span>04:00</span>
+<span>08:00</span>
+<span>12:00</span>
+<span>16:00</span>
+<span>20:00</span>
+<span>Live Now</span>
+</div>
+</div>
+<!-- Right Card: Risk Triage Split (Donut Chart) -->
+<div class="lg:col-span-4 rounded-2xl bg-white/90 backdrop-blur-xl p-space-lg shadow-sm border border-slate-200/90 flex flex-col justify-between glow-card spotlight-card">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-pink-600 text-[20px]">pie_chart</span>
+<h2 class="font-headline-sm text-headline-sm text-slate-900 font-bold">Risk Triage Split</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-pink-50 border border-pink-200 text-pink-700 font-label-sm text-label-sm font-bold">24h Cluster</span>
+</div>
+<!-- Donut Chart with Center Callout -->
+<div class="relative flex items-center justify-center my-4">
+<svg class="w-48 h-48 -rotate-90 transform" viewbox="0 0 100 100">
+<!-- Background Track -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#f1f5f9" stroke-width="12"></circle>
+<!-- Low / Informational: 25% (circumference ~ 251.2 => 62.8) -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#38bdf8" stroke-dasharray="62.8 188.4" stroke-dashoffset="0" stroke-linecap="round" stroke-width="12"></circle>
+<!-- Elevated Suspicion: 30% (~75.36) -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#7c3aed" stroke-dasharray="75.36 175.84" stroke-dashoffset="-62.8" stroke-linecap="round" stroke-width="12"></circle>
+<!-- Critical Tier-1: 45% (~113.04) -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#f43f5e" stroke-dasharray="113.04 138.16" stroke-dashoffset="-138.16" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<!-- Center Callout -->
+<div class="absolute flex flex-col items-center justify-center pointer-events-none text-center">
+<span class="font-headline-xl text-headline-xl text-slate-900 font-black leading-none">75%</span>
+<span class="font-label-sm text-label-sm text-pink-600 font-bold uppercase tracking-wider mt-0.5">High &amp; Crit</span>
+<span class="text-[10px] text-slate-500">Priority Scope</span>
+</div>
+</div>
+<!-- Breakdown Legend -->
+<div class="space-y-2 pt-2">
+<div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/60">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+<span class="font-label-sm text-label-sm text-slate-800 font-semibold">Critical Tier-1 (C2/Ransom)</span>
+</div>
+<span class="font-label-sm text-label-sm text-rose-600 font-extrabold">45%</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/60">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+<span class="font-label-sm text-label-sm text-slate-800 font-semibold">Elevated Suspicion</span>
+</div>
+<span class="font-label-sm text-label-sm text-purple-700 font-extrabold">30%</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/60">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+<span class="font-label-sm text-label-sm text-slate-800 font-semibold">Low / Informational Feeds</span>
+</div>
+<span class="font-label-sm text-label-sm text-sky-600 font-extrabold">25%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- TOP THREATS UNDER ACTIVE NEUTRALIZATION (3 High-Impact Cards) -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-pink-600 text-[22px]">warning</span>
+<h2 class="font-headline-md text-headline-md text-slate-900 font-extrabold">Top Threats Under Active Neutralization</h2>
+</div>
+<span class="font-label-sm text-label-sm text-pink-700 bg-pink-50 border border-pink-200/80 px-2.5 py-1 rounded-full font-bold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+        3 Critical Containments Active
+      </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Threat Card 1 -->
+<div class="rounded-2xl bg-white/90 backdrop-blur-xl p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between gap-space-md hover:-translate-y-0.5 transition-transform glow-card glow-card-danger spotlight-card">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-label-sm text-label-sm font-bold">
+              CRITICAL • RAT / C2
+            </span>
+<span class="font-label-sm text-label-sm text-slate-600 font-mono">MITRE T1071</span>
+</div>
+<div class="mt-2">
+<h3 class="font-headline-sm text-headline-sm text-slate-900 font-extrabold">VelvetPhantom.exe</h3>
+<p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mt-1">
+              Polymorphic payload orchestrating memory-only process hollowing on Finance-Cluster DC.
+            </p>
+</div>
+<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 font-mono text-[11px] text-slate-800 space-y-1">
+<div class="truncate"><span class="text-slate-400">C2 Host:</span> <span class="text-purple-700 font-medium">194.26.29.114:8443</span></div>
+<div class="truncate"><span class="text-slate-400">SHA256:</span> e3b0c44298fc1c149afbf4c8996fb924</div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-label-md text-label-md font-bold shadow-md shadow-purple-600/20 transition-all active:scale-95" onclick="neutralizeThreat(this, 'VelvetPhantom.exe')" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Neutralize (+150 XP)</span>
+</button>
+</div>
+<!-- Threat Card 2 -->
+<div class="rounded-2xl bg-white/90 backdrop-blur-xl p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between gap-space-md hover:-translate-y-0.5 transition-transform glow-card glow-card-danger spotlight-card">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-label-sm text-label-sm font-bold">
+              CRITICAL • BOTNET
+            </span>
+<span class="font-label-sm text-label-sm text-slate-600 font-mono">MITRE T1584</span>
+</div>
+<div class="mt-2">
+<h3 class="font-headline-sm text-headline-sm text-slate-900 font-extrabold">CobaltNebula-v3 Swarm</h3>
+<p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mt-1">
+              Distributed reflective amplification aiming at authentication mesh edge routers.
+            </p>
+</div>
+<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 font-mono text-[11px] text-slate-800 space-y-1">
+<div class="truncate"><span class="text-slate-400">Bot Count:</span> <span class="text-pink-600 font-medium">4,812 Connected Nodes</span></div>
+<div class="truncate"><span class="text-slate-400">Subnet:</span> 45.154.255.0/24</div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-label-md text-label-md font-bold shadow-md shadow-pink-600/20 transition-all active:scale-95" onclick="neutralizeThreat(this, 'CobaltNebula-v3 Swarm')" type="button">
+<span class="material-symbols-outlined text-[18px]">alt_route</span>
+<span>Trace &amp; Sink (+150 XP)</span>
+</button>
+</div>
+<!-- Threat Card 3 -->
+<div class="rounded-2xl bg-white/90 backdrop-blur-xl p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between gap-space-md hover:-translate-y-0.5 transition-transform glow-card glow-card-danger spotlight-card">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-label-sm text-label-sm font-bold">
+              CRITICAL • RANSOMWARE
+            </span>
+<span class="font-label-sm text-label-sm text-slate-600 font-mono">MITRE T1486</span>
+</div>
+<div class="mt-2">
+<h3 class="font-headline-sm text-headline-sm text-slate-900 font-extrabold">NeonCipher.lock</h3>
+<p class="font-body-sm text-body-sm text-slate-600 line-clamp-2 mt-1">
+              Encrypted canary trap triggered in S3 bucket storage; shadow copies quarantined safely.
+            </p>
+</div>
+<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 font-mono text-[11px] text-slate-800 space-y-1">
+<div class="truncate"><span class="text-slate-400">Target ARN:</span> arn:aws:s3:::vault-prod-9</div>
+<div class="truncate"><span class="text-slate-400">Entropy:</span> <span class="text-rose-600 font-medium">7.998 / 8.00 (Max)</span></div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-900 hover:bg-rose-600 text-white font-label-md text-label-md font-bold shadow-md transition-all active:scale-95" onclick="neutralizeThreat(this, 'NeonCipher.lock')" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+<span>Purge Threat (+150 XP)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- BOTTOM ROW: RECENT TRIAGE TABLE & STREAMING EDGE LOGS -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Threat Intelligence Triage Table -->
+<div class="lg:col-span-8 rounded-2xl bg-white/90 backdrop-blur-xl p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between glow-card spotlight-card">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-600 text-[20px]">table_rows</span>
+<h2 class="font-headline-sm text-headline-sm text-slate-900 font-bold">Recent Threat Intelligence Triage</h2>
+</div>
+<!-- Table Search/Filter -->
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="w-full bg-slate-50 border border-slate-200 pl-9 pr-3 py-1.5 rounded-lg text-slate-900 placeholder:text-slate-400 text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500" id="triage-search" placeholder="Filter IoC, hash or actor..." type="text"/>
+</div>
+</div>
+<!-- Table View -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left">
+<thead>
+<tr class="font-label-sm text-label-sm text-slate-500 uppercase tracking-wider border-b border-slate-200">
+<th class="pb-3 px-2">Indicator / Entity</th>
+<th class="pb-3 px-2">Type</th>
+<th class="pb-3 px-2">Threat Actor</th>
+<th class="pb-3 px-2">Severity</th>
+<th class="pb-3 px-2">Confidence</th>
+<th class="pb-3 px-2 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-slate-100" id="triage-tbody">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-2 font-mono text-purple-700 font-semibold">185.220.101.5</td>
+<td class="py-3 px-2 text-slate-700">Tor Exit Node</td>
+<td class="py-3 px-2 text-purple-600 font-semibold">APT29 Cozy Bear</td>
+<td class="py-3 px-2">
+<span class="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold">Critical</span>
+</td>
+<td class="py-3 px-2">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/50">
+<div class="h-full bg-purple-600 rounded-full" style="width: 96%"></div>
+</div>
+<span class="text-[11px] text-slate-600 font-mono font-medium">96%</span>
+</div>
+</td>
+<td class="py-3 px-2 text-right">
+<button class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 hover:bg-purple-600 hover:text-white text-slate-700 text-[11px] font-bold transition-colors" type="button">
+                  Isolate
+                </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-2 font-mono text-purple-700 font-semibold">update-winlogon.org</td>
+<td class="py-3 px-2 text-slate-700">DGA Domain</td>
+<td class="py-3 px-2 text-pink-600 font-semibold">Lazarus Group</td>
+<td class="py-3 px-2">
+<span class="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold">Critical</span>
+</td>
+<td class="py-3 px-2">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/50">
+<div class="h-full bg-pink-500 rounded-full" style="width: 91%"></div>
+</div>
+<span class="text-[11px] text-slate-600 font-mono font-medium">91%</span>
+</div>
+</td>
+<td class="py-3 px-2 text-right">
+<button class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 hover:bg-pink-600 hover:text-white text-slate-700 text-[11px] font-bold transition-colors" type="button">
+                  Sinkhole
+                </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-2 font-mono text-purple-700 font-semibold">0x7F2A...E419</td>
+<td class="py-3 px-2 text-slate-700">Memory Hook</td>
+<td class="py-3 px-2 text-slate-500 font-medium">Unknown Actor</td>
+<td class="py-3 px-2">
+<span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold">Elevated</span>
+</td>
+<td class="py-3 px-2">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/50">
+<div class="h-full bg-sky-500 rounded-full" style="width: 78%"></div>
+</div>
+<span class="text-[11px] text-slate-600 font-mono font-medium">78%</span>
+</div>
+</td>
+<td class="py-3 px-2 text-right">
+<button class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition-colors" type="button">
+                  Inspect
+                </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="py-3 px-2 font-mono text-purple-700 font-semibold">api-telemetry.cc</td>
+<td class="py-3 px-2 text-slate-700">C2 Dropzone</td>
+<td class="py-3 px-2 text-purple-600 font-semibold">FIN7 Syndicated</td>
+<td class="py-3 px-2">
+<span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold">Elevated</span>
+</td>
+<td class="py-3 px-2">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/50">
+<div class="h-full bg-sky-500 rounded-full" style="width: 82%"></div>
+</div>
+<span class="text-[11px] text-slate-600 font-mono font-medium">82%</span>
+</div>
+</td>
+<td class="py-3 px-2 text-right">
+<button class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 hover:bg-purple-600 hover:text-white text-slate-700 text-[11px] font-bold transition-colors" type="button">
+                  Block
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between pt-3 text-[11px] text-slate-500 font-medium">
+<span id="dashboard-triage-count">Connecting to the local API…</span>
+<a class="text-purple-700 hover:text-purple-800 hover:underline font-bold flex items-center gap-1" href="../explorer/code.html">
+          Open Threat Explorer
+          <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Streaming Edge Feed Panel (Live Terminal Logs) -->
+<div class="lg:col-span-4 rounded-2xl bg-white/90 backdrop-blur-xl p-space-md shadow-sm border border-slate-200/90 flex flex-col justify-between glow-card spotlight-card">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-600 text-[20px]">terminal</span>
+<h2 class="font-headline-sm text-headline-sm text-slate-900 font-bold">Streaming Edge Feed</h2>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-700 font-mono font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          LIVE 50ms
+        </span>
+</div>
+<!-- Live Terminal Body -->
+<div class="w-full h-72 rounded-xl bg-slate-50 border border-slate-200/80 p-3 font-mono text-[11px] space-y-2 overflow-y-auto leading-relaxed shadow-inner" id="terminal-feed">
+<div class="text-slate-600"><span class="text-slate-400 font-medium">[15:48:03.56]</span> <span class="text-rose-600 font-bold">[POLICY]</span> Zero-trust micro-perimeter auto-quarantined subnet 10.14.0.0/16</div>
+<div class="text-slate-600"><span class="text-slate-400 font-medium">[15:47:59.41]</span> <span class="text-purple-700 font-bold">[COGNITIVE]</span> Sentinel correlated 14 events into cluster #CL-892</div>
+<div class="text-slate-600"><span class="text-slate-400 font-medium">[15:47:54.16]</span> <span class="text-pink-600 font-bold">[HONEYPOT]</span> Decoy SQL instance registered blind injection string</div>
+<div class="text-slate-600"><span class="text-slate-400 font-medium">[15:47:50.96]</span> <span class="text-rose-600 font-bold">[POLICY]</span> Zero-trust micro-perimeter auto-quarantined subnet 10.14.0.0/16</div>
+<div class="text-slate-600"><span class="text-slate-400 font-medium">[15:47:45.49]</span> <span class="text-rose-600 font-bold">[POLICY]</span> Zero-trust micro-perimeter auto-quarantined subnet 10.14.0.0/16</div>
+<div class="text-slate-600"><span class="text-slate-400 font-medium">[15:47:41.23]</span> <span class="text-purple-700 font-bold">[COGNITIVE]</span> Sentinel correlated 14 events into cluster #CL-892</div>
+<div class="text-slate-600"><span class="text-slate-400 font-medium">[15:47:36.39]</span> <span class="text-sky-600 font-bold">[NET]</span> Encrypted tunnel probe blocked from AS44321</div>
+<div class="text-slate-600"><span class="text-slate-400 font-medium">[15:47:32.52]</span> <span class="text-pink-600 font-bold">[HONEYPOT]</span> Decoy SQL instance registered blind injection string</div>
+<div class="text-slate-600"><span class="text-slate-400 font-medium">[15:47:27.18]</span> <span class="text-rose-600 font-bold">[POLICY]</span> Zero-trust micro-perimeter auto-quarantined subnet 10.14.0.0/16</div>
+<div class="text-slate-600"><span class="text-slate-400 font-medium">[15:47:22.81]</span> <span class="text-purple-700 font-bold">[COGNITIVE]</span> Sentinel correlated 14 events into cluster #CL-892</div>
+</div>
+<div class="flex items-center justify-between pt-3">
+<div class="flex items-center gap-2 text-[11px] text-slate-500 font-medium">
+<span class="material-symbols-outlined text-[14px] text-purple-600">memory</span>
+<span>Sentinel Neural Buffer: Healthy</span>
+</div>
+<button class="text-slate-400 hover:text-slate-700 font-label-sm text-label-sm transition-colors" onclick="clearTerminalLogs()" type="button">Clear Logs</button>
+</div>
+</div>
+</div>
+<!-- FLOATING VOICE HUD CONTROLLER (BOTTOM LEFT DOCK) -->
+<div class="fixed bottom-6 left-6 z-50">
+<div class="flex items-center gap-3 p-2.5 rounded-2xl bg-white/95 backdrop-blur-2xl shadow-xl shadow-purple-500/10 border border-slate-200" id="voice-hud-panel">
+<button class="w-12 h-12 rounded-xl bg-gradient-to-tr from-purple-600 to-pink-500 text-white flex items-center justify-center shadow-md shadow-purple-500/25 transition-transform hover:scale-105 active:scale-95" id="voice-mic-btn" type="button">
+<span class="material-symbols-outlined text-[24px]" id="voice-mic-icon">mic</span>
+</button>
+<div class="flex flex-col pr-2">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm font-bold text-slate-900">Netra Voice Radar</span>
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+</div>
+<span class="text-[10px] text-slate-500 font-mono font-medium" id="voice-hud-status">Listening for: "Netra, scan C2"</span>
+</div>
+<button class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors" onclick="toggleVoiceHelp()" type="button">
+<span class="material-symbols-outlined text-[16px]">info</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  // Web Audio Synthesizer for "Test Alert Sound"
+  document.getElementById('synth-alert-btn')?.addEventListener('click', () => {
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sawtooth';
+      // Velvet cyber sci-fi warble
+      osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(320, audioCtx.currentTime + 0.35);
+      osc.frequency.exponentialRampToValueAtTime(640, audioCtx.currentTime + 0.7);
+
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.7);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.75);
+
+      // Visual pulse response
+      const btn = document.getElementById('synth-alert-btn');
+      btn.classList.add('bg-pink-600', 'text-white', 'border-pink-600');
+      setTimeout(() => {
+        btn.classList.remove('bg-pink-600', 'text-white', 'border-pink-600');
+      }, 700);
+    } catch (e) {
+      console.warn("AudioContext init error:", e);
+    }
+  });
+
+  // Voice HUD Mic Toggle Simulation
+  const micBtn = document.getElementById('voice-mic-btn');
+  const micIcon = document.getElementById('voice-mic-icon');
+  const hudStatus = document.getElementById('voice-hud-status');
+  let isListening = false;
+
+  micBtn?.addEventListener('click', () => {
+    isListening = !isListening;
+    if (isListening) {
+      micIcon.innerText = 'graphic_eq';
+      micBtn.classList.add('animate-pulse', 'ring-4', 'ring-pink-300');
+      hudStatus.innerText = 'Listening to voice stream...';
+      hudStatus.classList.add('text-pink-600', 'font-bold');
+      
+      setTimeout(() => {
+        if (isListening) {
+          hudStatus.innerText = '"Netra, isolate IP 185.220.101.5"';
+          setTimeout(() => {
+            if (isListening) {
+              hudStatus.innerText = 'Executing: Isolation confirmed (+150 XP)';
+              hudStatus.classList.remove('text-pink-600');
+              hudStatus.classList.add('text-emerald-600');
+            }
+          }, 1500);
+        }
+      }, 2000);
+    } else {
+      micIcon.innerText = 'mic';
+      micBtn.classList.remove('animate-pulse', 'ring-4', 'ring-pink-300');
+      hudStatus.innerText = 'Listening for: "Netra, scan C2"';
+      hudStatus.classList.remove('text-pink-600', 'text-emerald-600', 'font-bold');
+    }
+  });
+
+  function toggleVoiceHelp() {
+    const status = document.getElementById('voice-hud-status');
+    if (status) {
+      status.innerText = 'Voice cmds: "Netra, isolate", "Scan radar", "Mute alerts"';
+      setTimeout(() => {
+        status.innerText = 'Listening for: "Netra, scan C2"';
+      }, 4000);
+    }
+  }
+
+  // Interactive Mascots Quotes & Confetti Logic
+  const mascotQuotes = {
+    kitty: [
+      "Purr! Zero malware detected! 💖",
+      "Bit-Kitty scanned 12,000 packets! All cozy! 🐾",
+      "Firewall purring like a kitten! ✨",
+      "All Safe! +50 Cozy XP! 🌸"
+    ],
+    aegis: [
+      "Shield power 100%! Protected! ✨",
+      "Aegis-Chan deflected a port scan! 🛡️",
+      "Zero egress detected! You are safe! 🌟",
+      "Aegis barrier hypercharged! +50 XP!"
+    ],
+    bug: [
+      "No bugs here, only feature cuties! 🐞",
+      "Zero Threats! Antennas vibrating happily! 🌸",
+      "Honeypot caught zero intruders today! 🍯",
+      "Spotted clean traffic! +50 XP! 💫"
+    ],
+    key: [
+      "Passkey Ready! Cryptographic love! 🗝️",
+      "256-bit AES unlocked with high security! 🔒",
+      "Zero password leaks recorded! 🍪",
+      "Canary tokens safe & sound! +50 XP! 🗝️"
+    ],
+    penguin: [
+      "Ping: 0ms! Ultra fiber speed! ⚡",
+      "Sub-millisecond packet latency chilled! 🐧",
+      "Ice-cold perimeter defense locked! ❄️",
+      "Smooth telemetry waves! +50 XP! 🎧"
+    ]
+  };
+
+  const mascotIndices = { kitty: 0, aegis: 0, bug: 0, key: 0, penguin: 0 };
+
+  function triggerMascotQuote(name, event) {
+    const quotes = mascotQuotes[name];
+    if (!quotes) return;
+    
+    mascotIndices[name] = (mascotIndices[name] + 1) % quotes.length;
+    const newQuote = quotes[mascotIndices[name]];
+    
+    const cardEl = document.getElementById(`${name}-card-status`);
+    if (cardEl) {
+      cardEl.innerText = newQuote;
+      cardEl.classList.add('animate-pulse');
+      setTimeout(() => cardEl.classList.remove('animate-pulse'), 800);
+    }
+    
+    if (name === 'kitty') {
+      const topBadge = document.getElementById('kitty-speech-badge');
+      if (topBadge) topBadge.innerText = `Bit-Kitty: ${newQuote}`;
+    }
+
+    // Spawn cute floating sparkles at click position
+    if (event) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      for (let i = 0; i < 4; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle-pop text-sm font-bold select-none';
+        sparkle.innerText = ['✨', '💖', '⭐', '🌸'][Math.floor(Math.random() * 4)];
+        sparkle.style.left = `${(event.clientX - rect.left) + (Math.random() * 20 - 10)}px`;
+        sparkle.style.top = `${(event.clientY - rect.top) + (Math.random() * 20 - 10)}px`;
+        sparkle.style.setProperty('--tx', `${(Math.random() * 60 - 30)}px`);
+        sparkle.style.setProperty('--ty', `${-(Math.random() * 40 + 20)}px`);
+        event.currentTarget.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 800);
+      }
+    }
+
+    // Play pleasant high chime
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(659.25, audioCtx.currentTime); // E5
+      osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.15); // C6
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.26);
+    } catch (e) {}
+  }
+
+  // Triage Table Filter
+  document.getElementById('triage-search')?.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    const rows = document.querySelectorAll('#triage-tbody tr');
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      row.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+</script></main>
+<!-- FLOATING COPILOT DOCK (BOTTOM RIGHT) -->
+<div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200 shadow-lg shadow-purple-500/10 hover:border-pink-300 transition-all">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
+</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm font-bold text-slate-900">NetraBot Copilot</span>
+<span class="text-[11px]">✨</span>
+</div>
+<span class="text-[10px] text-slate-500 font-medium">Ready to assist triage</span>
+</div>
+</div>
+<button class="group relative w-14 h-14 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center shadow-lg shadow-pink-500/30 hover:scale-105 active:scale-95 transition-transform" onclick="triggerMascotQuote('kitty', event)" type="button">
+<span class="material-symbols-outlined text-white text-[26px] group-hover:rotate-12 transition-transform">pest_control</span>
+<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-sky-500 flex items-center justify-center shadow-xs text-[11px] font-bold text-white border-2 border-white">
+      🌸
+    </span>
+</button>
+</div>
+<!-- FOOTER -->
+<footer class="w-full bg-white/90 backdrop-blur-xl border-t border-slate-200 py-8 mt-12 relative z-10"><div class="max-w-7xl mx-auto px-space-gutter flex flex-col md:flex-row items-center justify-between gap-space-sm text-slate-500"><div class="flex items-center gap-space-xs"><span class="font-label-md text-label-md text-slate-900 font-bold">Threat Netra</span><span class="font-body-sm text-body-sm">— Threat Intelligence Platform · Ctrl Cuties 💖</span></div><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm text-purple-700 font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-pink-500 animate-pulse"></span> Analyst Review Required</span><span class="text-slate-300">•</span><span class="font-body-sm text-body-sm">Ctrl Cuties · Avishkar'26</span></div></div></footer>
+<script>
+document.querySelectorAll('.spotlight-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--mouse-x', `${x}px`);
+    card.style.setProperty('--mouse-y', `${y}px`);
+  });
+});
+</script><script src="/assets/threat-netra.js" defer></script></body></html>
+

@@ -1,0 +1,29 @@
+/* Hide Stitch mascot and gamification decoration that is not part of the threat workflow. */
+[class*="mascot"],
+[id*="mascot"],
+[data-mascot],
+[class*="netrabot"],
+[id*="netrabot"],
+#mascot-squad-section,
+#general,
+#appearance,
+#integrations,
+#soar,
+#alerts,
+#security,
+.cluster-card,
+div[class*="bg-gradient-to-r from-purple-100/50 via-pink-100/40"],
+div[class*="mb-6 p-4 rounded-2xl bg-gradient-to-r from-purple-100/70"],
+body > div.fixed.bottom-6.right-6:has(> button.w-14.h-14) {
+  display: none !important;
+}
+
+/* The local prototype does not have SSO or biometric identity providers. */
+#tab-passkey,
+#tab-company,
+#company-form,
+#federated-login,
+#login-form > div.pt-0\.5:nth-of-type(3),
+#login-form a[href="#"] {
+  display: none !important;
+}

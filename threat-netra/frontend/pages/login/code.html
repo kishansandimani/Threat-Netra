@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..600,0..1,0" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+  @keyframes orb-float {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(35px, -25px) scale(1.1); }
+  }
+  @keyframes orb-float-rev {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(-30px, 30px) scale(0.92); }
+  }
+  @keyframes orb-pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.28; }
+    50% { transform: translate(-45%, -55%) scale(1.15); opacity: 0.42; }
+  }
+  @keyframes mascot-drift-left {
+    0%, 100% { transform: translateY(0px) rotate(-3deg); }
+    50% { transform: translateY(-22px) rotate(4deg); }
+  }
+  @keyframes mascot-drift-right {
+    0%, 100% { transform: translateY(0px) rotate(3deg); }
+    50% { transform: translateY(-26px) rotate(-4deg); }
+  }
+  @keyframes mascot-float-kitty {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-18px) rotate(3deg); }
+  }
+  @keyframes mascot-float-penguin {
+    0%, 100% { transform: translateY(0px) translateX(0px) rotate(2deg); }
+    50% { transform: translateY(-16px) translateX(8px) rotate(-3deg); }
+  }
+  @keyframes mascot-float-key {
+    0%, 100% { transform: translateY(0px) rotate(5deg) scale(1); }
+    50% { transform: translateY(-24px) rotate(-5deg) scale(1.06); }
+  }
+  @keyframes paw-wave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-25deg); }
+  }
+  @keyframes wing-flutter {
+    0%, 100% { transform: scaleX(1) scaleY(1); }
+    50% { transform: scaleX(0.7) scaleY(1.2) rotate(10deg); }
+  }
+  @keyframes penguin-slide {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(12px) rotate(4deg); }
+  }
+  @keyframes cheer-bubble {
+    0%, 100% { opacity: 0.95; transform: translateY(0px) scale(1); }
+    50% { opacity: 1; transform: translateY(-4px) scale(1.03); }
+  }
+  @keyframes bounce-antenna {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.15) rotate(8deg); }
+  }
+  @keyframes cute-wink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+  }
+  @keyframes twinkle-star {
+    0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.25) rotate(45deg); filter: drop-shadow(0 0 6px currentColor); }
+  }
+  @keyframes float-dust {
+    0% { transform: translateY(105vh) translateX(0px); opacity: 0; }
+    15% { opacity: 0.75; }
+    85% { opacity: 0.75; }
+    100% { transform: translateY(-10vh) translateX(35px); opacity: 0; }
+  }
+  @keyframes float-heart-up {
+    0% { transform: translateY(100vh) translateX(0) scale(0.6); opacity: 0; }
+    15% { opacity: 0.85; }
+    50% { transform: translateY(50vh) translateX(25px) scale(1.05); opacity: 0.9; }
+    85% { opacity: 0.85; }
+    100% { transform: translateY(-8vh) translateX(-20px) scale(0.8); opacity: 0; }
+  }
+
+  /* Interactive Mascot Squish / Boing Animation */
+  @keyframes mascot-squish {
+    0% { transform: scale(1) rotate(0deg); }
+    20% { transform: scale(1.32, 0.75) rotate(-6deg); }
+    40% { transform: scale(0.82, 1.28) rotate(8deg); }
+    60% { transform: scale(1.15, 0.9) rotate(-4deg); }
+    80% { transform: scale(0.96, 1.05) rotate(2deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .mascot-squish-active {
+    animation: mascot-squish 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  }
+
+  /* Mascot Particle / XP Burst Animation */
+  @keyframes particle-burst {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, -50%) translate(0, 0) scale(0.6) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--tr));
+    }
+  }
+  .burst-particle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 50;
+    animation: particle-burst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes xp-rise {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 0) scale(0.6);
+    }
+    20% {
+      opacity: 1;
+      transform: translate(-50%, -18px) scale(1.15);
+    }
+    75% {
+      opacity: 1;
+      transform: translate(-50%, -46px) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -64px) scale(0.9);
+    }
+  }
+  .xp-popup {
+    position: absolute;
+    pointer-events: none;
+    z-index: 55;
+    animation: xp-rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  .animate-orb-1 { animation: orb-float 15s ease-in-out infinite; }
+  .animate-orb-2 { animation: orb-float-rev 19s ease-in-out infinite; }
+  .animate-orb-center { animation: orb-pulse 13s ease-in-out infinite; }
+  
+  .animate-mascot-left { animation: mascot-drift-left 7s ease-in-out infinite; }
+  .animate-mascot-right { animation: mascot-drift-right 6.5s ease-in-out infinite 0.5s; }
+  .animate-mascot-kitty { animation: mascot-float-kitty 8s ease-in-out infinite 1s; }
+  .animate-mascot-penguin { animation: mascot-float-penguin 7.5s ease-in-out infinite 0.8s; }
+  .animate-mascot-key { animation: mascot-float-key 6s ease-in-out infinite 1.5s; }
+  
+  .animate-paw { animation: paw-wave 1.8s ease-in-out infinite; transform-origin: 32px 55px; }
+  .animate-wing-l { animation: wing-flutter 0.9s ease-in-out infinite; transform-origin: right center; }
+  .animate-wing-r { animation: wing-flutter 0.9s ease-in-out infinite reverse; transform-origin: left center; }
+  .animate-antenna { animation: bounce-antenna 3s ease-in-out infinite; transform-origin: bottom center; }
+  .animate-wink { animation: cute-wink 4s ease-in-out infinite; transform-origin: center; }
+
+  .cheer-1, .cheer-2, .cheer-3, .cheer-4, .cheer-5 {
+    animation: cheer-bubble 3.5s ease-in-out infinite;
+  }
+
+  .star-1 { animation: twinkle-star 3.2s ease-in-out infinite; }
+  .star-2 { animation: twinkle-star 4.1s ease-in-out infinite 1.2s; }
+  .star-3 { animation: twinkle-star 3.7s ease-in-out infinite 0.7s; }
+  .star-4 { animation: twinkle-star 4.5s ease-in-out infinite 1.8s; }
+  .star-5 { animation: twinkle-star 3.4s ease-in-out infinite 2.2s; }
+  .star-6 { animation: twinkle-star 3.9s ease-in-out infinite 1.5s; }
+  .star-7 { animation: twinkle-star 4.3s ease-in-out infinite 2.8s; }
+
+  .dust-1 { animation: float-dust 14s linear infinite 0s; left: 12%; }
+  .dust-2 { animation: float-dust 18s linear infinite 3s; left: 28%; }
+  .dust-3 { animation: float-dust 16s linear infinite 7s; left: 45%; }
+  .dust-4 { animation: float-dust 20s linear infinite 1.5s; left: 72%; }
+  .dust-5 { animation: float-dust 15s linear infinite 5s; left: 88%; }
+  .dust-6 { animation: float-dust 17s linear infinite 9s; left: 60%; }
+
+  .heart-1 { animation: float-heart-up 13s ease-in-out infinite 0.5s; left: 8%; }
+  .heart-2 { animation: float-heart-up 16s ease-in-out infinite 4s; left: 22%; }
+  .heart-3 { animation: float-heart-up 14s ease-in-out infinite 8s; left: 52%; }
+  .heart-4 { animation: float-heart-up 15s ease-in-out infinite 2.5s; left: 78%; }
+  .heart-5 { animation: float-heart-up 17s ease-in-out infinite 6s; left: 91%; }
+
+  .interactive-glow-trail {
+    pointer-events: none;
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(244,114,182,0.18) 0%, rgba(192,132,252,0.12) 40%, rgba(56,189,248,0) 70%);
+    transform: translate(-50%, -50%);
+    transition: left 0.15s ease-out, top 0.15s ease-out;
+    z-index: 1;
+  }
+
+  /* Mascot interactive hover styles */
+  .interactive-mascot-card {
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+  }
+  .interactive-mascot-card:hover {
+    transform: scale(1.09) translateY(-4px);
+    filter: drop-shadow(0 16px 28px rgba(168, 85, 247, 0.28));
+  }
+  .interactive-mascot-card:active {
+    transform: scale(0.95);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-orb-1, .animate-orb-2, .animate-orb-center,
+    .animate-mascot-left, .animate-mascot-right, .animate-mascot-kitty, .animate-mascot-penguin, .animate-mascot-key,
+    .animate-paw, .animate-wing-l, .animate-wing-r, .animate-antenna, .animate-wink,
+    .star-1, .star-2, .star-3, .star-4, .star-5, .star-6, .star-7,
+    .dust-1, .dust-2, .dust-3, .dust-4, .dust-5, .dust-6,
+    .heart-1, .heart-2, .heart-3, .heart-4, .heart-5,
+    .cheer-1, .cheer-2, .cheer-3, .cheer-4, .cheer-5,
+    .mascot-squish-active, .burst-particle, .xp-popup {
+      animation: none !important;
+    }
+  }
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface": "#faf8ff",
+          "background": "#faf8ff",
+          "inverse-on-surface": "#eef0ff",
+          "on-secondary-container": "#600037",
+          "surface-container-low": "#f2f3ff",
+          "surface-tint": "#732ee4",
+          "tertiary-container": "#006d9c",
+          "on-primary-container": "#ede0ff",
+          "secondary-container": "#fd56a7",
+          "tertiary-fixed": "#c9e6ff",
+          "error": "#ba1a1a",
+          "on-tertiary-fixed": "#001e2f",
+          "primary-fixed-dim": "#d2bbff",
+          "on-secondary-fixed-variant": "#8c0053",
+          "surface-dim": "#d2d9f4",
+          "outline-variant": "#ccc3d8",
+          "surface-container-lowest": "#ffffff",
+          "surface-variant": "#dae2fd",
+          "surface-container": "#eaedff",
+          "surface-container-highest": "#dae2fd",
+          "outline": "#7b7487",
+          "primary-fixed": "#eaddff",
+          "on-tertiary-fixed-variant": "#004c6e",
+          "on-error": "#ffffff",
+          "secondary-fixed": "#ffd9e4",
+          "on-tertiary-container": "#cfe9ff",
+          "tertiary": "#005479",
+          "tertiary-fixed-dim": "#89ceff",
+          "on-secondary": "#ffffff",
+          "inverse-primary": "#d2bbff",
+          "error-container": "#ffdad6",
+          "primary": "#630ed4",
+          "on-error-container": "#93000a",
+          "secondary": "#b4136d",
+          "surface-bright": "#faf8ff",
+          "on-background": "#131b2e",
+          "on-primary-fixed-variant": "#5a00c6",
+          "secondary-fixed-dim": "#ffb0cd",
+          "on-surface-variant": "#4a4455",
+          "on-tertiary": "#ffffff",
+          "surface-container-high": "#e2e7ff",
+          "on-secondary-fixed": "#3e0022",
+          "on-primary-fixed": "#25005a",
+          "inverse-surface": "#283044",
+          "primary-container": "#7c3aed",
+          "on-surface": "#131b2e",
+          "on-primary": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "fontFamily": {
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "headline-xl-mobile": ["Plus Jakarta Sans"],
+          "label-md": ["JetBrains Mono"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "label-sm": ["JetBrains Mono"],
+          "body-md": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "headline-lg-mobile": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "label-lg": ["JetBrains Mono"],
+          "headline-sm": ["Plus Jakarta Sans"]
+        }
+      }
+    }
+  }
+</script>  <link rel="stylesheet" href="/assets/content-cleanup.css">
+</head><body class="bg-[#faf8ff] font-body-md text-slate-800 antialiased min-h-screen flex items-center justify-center relative overflow-x-hidden selection:bg-purple-200 selection:text-purple-900"><div role="status" style="position:fixed;right:16px;top:16px;z-index:60;padding:8px 12px;border:1px solid #f59e0b;border-radius:9999px;background:rgba(255,251,235,.97);color:#92400e;font:600 11px/1.3 ui-monospace,monospace">LOCAL ACCOUNT · Setup required on first use</div><main class="w-full bg-transparent min-h-screen flex items-center justify-center px-4 py-12 relative z-10"><!-- Interactive Mouse Trail Aura -->
+<div class="interactive-glow-trail" id="mouse-trail"></div>
+<!-- Animated Cyber Orbs, Constellations & Cute Cyber Mascot Backdrop -->
+<div aria-hidden="false" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+<!-- Glowing Ambient Radial Orbs -->
+<div class="animate-orb-1 absolute -top-32 -left-20 w-[640px] h-[640px] rounded-full bg-[#c084fc]/28 blur-[135px]"></div>
+<div class="animate-orb-2 absolute top-1/4 -right-24 w-[700px] h-[700px] rounded-full bg-[#f472b6]/26 blur-[145px]"></div>
+<div class="animate-orb-1 absolute -bottom-28 left-1/4 w-[580px] h-[580px] rounded-full bg-[#38bdf8]/25 blur-[130px]"></div>
+<div class="animate-orb-2 absolute bottom-1/4 -left-20 w-[520px] h-[520px] rounded-full bg-[#34d399]/18 blur-[135px]"></div>
+<div class="animate-orb-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full bg-violet-300/30 blur-[135px]"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-white/45 via-purple-50/15 to-white/65"></div>
+<!-- Drifting Cyber-Constellation SVG overlay -->
+<svg class="absolute inset-0 w-full h-full stroke-purple-300/40 fill-none pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<g class="transition-opacity duration-1000">
+<!-- Constellation Lines -->
+<path d="M 120 180 L 260 220 L 320 130" stroke-dasharray="4 4" stroke-width="1.2"></path>
+<path d="M 850 160 L 980 210 L 1120 140 L 1260 220" stroke-dasharray="5 5" stroke-width="1.2"></path>
+<path d="M 160 680 L 290 740 L 410 690" stroke-dasharray="4 4" stroke-width="1.2"></path>
+<path d="M 940 720 L 1080 660 L 1220 730" stroke-dasharray="4 4" stroke-width="1.2"></path>
+<!-- Constellation Pastel Glowing Nodes -->
+<circle cx="120" cy="180" fill="#c084fc" r="3.5"></circle>
+<circle cx="260" cy="220" fill="#f472b6" r="3"></circle>
+<circle cx="320" cy="130" fill="#38bdf8" r="3.5"></circle>
+<circle cx="850" cy="160" fill="#34d399" r="3"></circle>
+<circle cx="980" cy="210" fill="#c084fc" r="4"></circle>
+<circle cx="1120" cy="140" fill="#f472b6" r="3.5"></circle>
+<circle cx="1260" cy="220" fill="#818cf8" r="3"></circle>
+<circle cx="160" cy="680" fill="#f472b6" r="3"></circle>
+<circle cx="290" cy="740" fill="#38bdf8" r="3.5"></circle>
+<circle cx="410" cy="690" fill="#c084fc" r="3"></circle>
+<circle cx="940" cy="720" fill="#34d399" r="3"></circle>
+<circle cx="1080" cy="660" fill="#f472b6" r="3.5"></circle>
+<circle cx="1220" cy="730" fill="#818cf8" r="3"></circle>
+</g>
+</svg>
+<!-- Floating Cute Digital Bubble Hearts & Stars -->
+<div class="heart-1 absolute text-pink-400/70 pointer-events-none">
+<svg class="w-6 h-6 filter drop-shadow-[0_2px_6px_rgba(244,114,182,0.4)]" fill="currentColor" viewbox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+</div>
+<div class="heart-2 absolute text-purple-400/65 pointer-events-none">
+<svg class="w-5 h-5 filter drop-shadow-[0_2px_6px_rgba(192,132,252,0.4)]" fill="currentColor" viewbox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+</div>
+<div class="heart-3 absolute text-sky-400/65 pointer-events-none">
+<svg class="w-6 h-6 filter drop-shadow-[0_2px_6px_rgba(56,189,248,0.4)]" fill="currentColor" viewbox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+</div>
+<div class="heart-4 absolute text-emerald-400/60 pointer-events-none">
+<svg class="w-5 h-5 filter drop-shadow-[0_2px_6px_rgba(52,211,153,0.4)]" fill="currentColor" viewbox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+</div>
+<div class="heart-5 absolute text-pink-400/70 pointer-events-none">
+<svg class="w-6 h-6 filter drop-shadow-[0_2px_6px_rgba(244,114,182,0.4)]" fill="currentColor" viewbox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+</div>
+<!-- Drifting Cyber Dust / Glowing Soft Motes -->
+<div class="dust-1 absolute w-2 h-2 rounded-full bg-purple-300/70 blur-[1px] pointer-events-none"></div>
+<div class="dust-2 absolute w-2.5 h-2.5 rounded-full bg-pink-300/60 blur-[1.5px] pointer-events-none"></div>
+<div class="dust-3 absolute w-1.5 h-1.5 rounded-full bg-sky-300/70 blur-[1px] pointer-events-none"></div>
+<div class="dust-4 absolute w-3 h-3 rounded-full bg-fuchsia-200/60 blur-[2px] pointer-events-none"></div>
+<div class="dust-5 absolute w-2 h-2 rounded-full bg-purple-300/70 blur-[1px] pointer-events-none"></div>
+<div class="dust-6 absolute w-2.5 h-2.5 rounded-full bg-cyan-200/60 blur-[1.5px] pointer-events-none"></div>
+<!-- Cute Floating Sparkle Stars -->
+<div class="star-1 absolute top-[16%] left-[18%] text-purple-400 pointer-events-none">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"></path>
+</svg>
+</div>
+<div class="star-2 absolute top-[20%] right-[16%] text-pink-400 pointer-events-none">
+<svg class="w-7 h-7" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"></path>
+</svg>
+</div>
+<div class="star-3 absolute top-[58%] left-[10%] text-cyan-400 pointer-events-none">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"></path>
+</svg>
+</div>
+<div class="star-4 absolute top-[68%] right-[14%] text-purple-400 pointer-events-none">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"></path>
+</svg>
+</div>
+<div class="star-5 absolute bottom-[18%] left-[22%] text-pink-300 pointer-events-none">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"></path>
+</svg>
+</div>
+<div class="star-6 absolute top-[30%] left-[30%] text-emerald-400 pointer-events-none">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"></path>
+</svg>
+</div>
+<div class="star-7 absolute bottom-[28%] right-[26%] text-amber-300 pointer-events-none">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"></path>
+</svg>
+</div>
+<!-- ==================== CUTE COMPANIONS GALLERY (INTERACTIVE) ==================== -->
+<!-- 1. Kawaii Mascot: Aegis-chan (Left Side Floating) -->
+<div class="animate-mascot-left pointer-events-auto absolute top-[36%] left-[3%] sm:left-[6%] lg:left-[9%] flex flex-col items-center select-none opacity-90 hover:opacity-100 transition-opacity cursor-pointer group/mascot z-20" data-mascot="aegis" id="mascot-aegis" role="button" tabindex="0" title="Click Aegis-chan! 💕">
+<!-- Thought Bubble Cheer with hover cue -->
+<div class="cheer-1 mb-2 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-purple-200 shadow-md text-[11px] font-bold text-purple-700 flex items-center gap-1 transition-all duration-300 group-hover/mascot:border-purple-400 group-hover/mascot:shadow-purple-300/50">
+<span class="bubble-text">Protected! ✨</span>
+<span class="hidden group-hover/mascot:inline-block text-[10px] text-pink-500 font-normal">Click! 💕</span>
+</div>
+<div class="relative w-28 h-28 flex items-center justify-center filter drop-shadow-[0_12px_24px_rgba(124,58,237,0.22)] interactive-mascot-card mascot-body">
+<div class="absolute inset-2 bg-gradient-to-tr from-purple-400/40 via-violet-300/40 to-pink-300/30 rounded-3xl blur-xl transition-all group-hover/mascot:scale-125 group-hover/mascot:opacity-90"></div>
+<svg class="w-24 h-24 relative z-10" fill="none" viewbox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="shieldGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"></stop>
+<stop offset="45%" stop-color="#f3e8ff"></stop>
+<stop offset="100%" stop-color="#e9d5ff"></stop>
+</lineargradient>
+<lineargradient id="shieldBorder" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#c084fc"></stop>
+<stop offset="100%" stop-color="#8b5cf6"></stop>
+</lineargradient>
+</defs>
+<path d="M50 8C68 8 88 15 88 32C88 64 68 94 50 102C32 94 12 64 12 32C12 15 32 8 50 8Z" fill="url(#shieldGrad)" stroke="url(#shieldBorder)" stroke-linejoin="round" stroke-width="3.5"></path>
+<path d="M50 15C64 15 80 20 80 34C80 60 64 86 50 93C36 86 20 60 20 34C20 20 36 15 50 15Z" fill="white" fill-opacity="0.5"></path>
+<circle cx="38" cy="46" fill="#4c1d95" r="4.5"></circle>
+<circle cx="36.5" cy="44.5" fill="#ffffff" r="1.6"></circle>
+<g class="animate-wink">
+<circle cx="62" cy="46" fill="#4c1d95" r="4.5"></circle>
+<circle cx="60.5" cy="44.5" fill="#ffffff" r="1.6"></circle>
+</g>
+<ellipse cx="32" cy="54" fill="#f472b6" fill-opacity="0.65" rx="4.5" ry="2.5"></ellipse>
+<ellipse cx="68" cy="54" fill="#f472b6" fill-opacity="0.65" rx="4.5" ry="2.5"></ellipse>
+<path d="M44 54C47 58 53 58 56 54" fill="none" stroke="#4c1d95" stroke-linecap="round" stroke-width="2.5"></path>
+<polygon fill="#7c3aed" points="50,22 53,28 50,31 47,28"></polygon>
+</svg>
+<div class="star-2 absolute -top-1 -right-1 text-purple-500">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"></path></svg>
+</div>
+</div>
+<span class="mt-1 font-label-sm text-[10px] font-bold text-purple-700/80 tracking-widest uppercase bg-white/70 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-purple-200/60 shadow-xs group-hover/mascot:border-purple-300">Aegis-chan</span>
+</div>
+<!-- 2. Kawaii Mascot: Byte-bug (Right Side Floating) -->
+<div class="animate-mascot-right pointer-events-auto absolute top-[40%] right-[3%] sm:right-[6%] lg:right-[9%] flex flex-col items-center select-none opacity-90 hover:opacity-100 transition-opacity cursor-pointer group/mascot z-20" data-mascot="bytebug" id="mascot-bytebug" role="button" tabindex="0" title="Click Byte-bug! 💕">
+<!-- Thought Bubble Cheer with hover cue -->
+<div class="cheer-2 mb-2 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-pink-200 shadow-md text-[11px] font-bold text-pink-600 flex items-center gap-1 transition-all duration-300 group-hover/mascot:border-pink-400 group-hover/mascot:shadow-pink-300/50">
+<span class="bubble-text">Zero Threats! 🌸</span>
+<span class="hidden group-hover/mascot:inline-block text-[10px] text-purple-500 font-normal">Click! 💕</span>
+</div>
+<div class="relative w-28 h-28 flex items-center justify-center filter drop-shadow-[0_12px_24px_rgba(244,114,182,0.25)] interactive-mascot-card mascot-body">
+<div class="absolute inset-2 bg-gradient-to-tr from-pink-400/40 via-rose-300/40 to-purple-300/30 rounded-full blur-xl transition-all group-hover/mascot:scale-125 group-hover/mascot:opacity-90"></div>
+<svg class="w-24 h-24 relative z-10" fill="none" viewbox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="bugGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"></stop>
+<stop offset="45%" stop-color="#fdf2f8"></stop>
+<stop offset="100%" stop-color="#fbcfe8"></stop>
+</lineargradient>
+<lineargradient id="bugBorder" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#f472b6"></stop>
+<stop offset="100%" stop-color="#db2777"></stop>
+</lineargradient>
+</defs>
+<g class="animate-antenna">
+<path d="M40 28C36 18 28 15 24 18" fill="none" stroke="#ec4899" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="23" cy="18" fill="#f43f5e" r="4.5"></circle>
+<circle cx="22" cy="16.5" fill="#ffffff" r="1.5"></circle>
+<path d="M60 28C64 18 72 15 76 18" fill="none" stroke="#ec4899" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="77" cy="18" fill="#f43f5e" r="4.5"></circle>
+<circle cx="76" cy="16.5" fill="#ffffff" r="1.5"></circle>
+</g>
+<ellipse cx="20" cy="58" fill="#f472b6" rx="5" ry="3.5"></ellipse>
+<ellipse cx="80" cy="58" fill="#f472b6" rx="5" ry="3.5"></ellipse>
+<ellipse cx="24" cy="74" fill="#f472b6" rx="5" ry="3.5"></ellipse>
+<ellipse cx="76" cy="74" fill="#f472b6" rx="5" ry="3.5"></ellipse>
+<rect fill="url(#bugGrad)" height="58" rx="28" stroke="url(#bugBorder)" stroke-width="3.5" width="56" x="22" y="28"></rect>
+<ellipse cx="50" cy="57" fill="white" fill-opacity="0.6" rx="23" ry="24"></ellipse>
+<circle cx="41" cy="52" fill="#831843" r="4.5"></circle>
+<circle cx="39.5" cy="50.5" fill="#ffffff" r="1.6"></circle>
+<circle cx="59" cy="52" fill="#831843" r="4.5"></circle>
+<circle cx="57.5" cy="50.5" fill="#ffffff" r="1.6"></circle>
+<ellipse cx="33" cy="60" fill="#fb7185" fill-opacity="0.8" rx="4" ry="2.5"></ellipse>
+<ellipse cx="67" cy="60" fill="#fb7185" fill-opacity="0.8" rx="4" ry="2.5"></ellipse>
+<path d="M46 60C46 64 54 64 54 60" fill="#fda4af" stroke="#831843" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="star-3 absolute -top-1 -left-1 text-pink-500">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"></path></svg>
+</div>
+</div>
+<span class="mt-1 font-label-sm text-[10px] font-bold text-pink-700/80 tracking-widest uppercase bg-white/70 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-pink-200/60 shadow-xs group-hover/mascot:border-pink-300">Byte-bug</span>
+</div>
+<!-- 3. Kawaii Mascot: Bit-Kitty (Top Left on Cloud) -->
+<div class="animate-mascot-kitty pointer-events-auto absolute top-[10%] left-[6%] sm:left-[11%] lg:left-[14%] flex flex-col items-center select-none opacity-90 hover:opacity-100 transition-opacity cursor-pointer group/mascot z-20" data-mascot="bitkitty" id="mascot-bitkitty" role="button" tabindex="0" title="Click Bit-Kitty! 💕">
+<div class="cheer-3 mb-1 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-violet-200 shadow-md text-[10px] font-bold text-violet-700 flex items-center gap-1 transition-all duration-300 group-hover/mascot:border-violet-400 group-hover/mascot:shadow-violet-300/50">
+<span class="bubble-text">All Safe! 💖</span>
+<span class="hidden group-hover/mascot:inline-block text-[9px] text-pink-500 font-normal">Pet me! 🐾</span>
+</div>
+<div class="relative w-28 h-24 flex items-center justify-center filter drop-shadow-[0_10px_20px_rgba(139,92,246,0.2)] interactive-mascot-card mascot-body">
+<div class="absolute inset-1 bg-gradient-to-tr from-violet-300/40 via-purple-200/40 to-pink-200/30 rounded-full blur-lg transition-all group-hover/mascot:scale-125"></div>
+<!-- Fluffy Digital Cloud Base -->
+<svg class="w-24 h-22 relative z-10" fill="none" viewbox="0 0 100 85" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="cloudGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffffff"></stop>
+<stop offset="100%" stop-color="#ede9fe"></stop>
+</lineargradient>
+<lineargradient id="kittyGrad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffffff"></stop>
+<stop offset="100%" stop-color="#fdf4ff"></stop>
+</lineargradient>
+</defs>
+<!-- Cloud -->
+<path d="M 20 62 C 12 62 8 55 12 48 C 10 40 20 34 26 38 C 32 30 45 28 52 35 C 58 30 72 32 74 40 C 82 40 88 48 84 56 C 88 62 80 68 70 66 C 65 72 35 72 20 62 Z" fill="url(#cloudGrad)" opacity="0.9" stroke="#ddd6fe" stroke-width="2"></path>
+<!-- Kitty Ears -->
+<polygon fill="#f472b6" points="34,22 42,9 49,20" stroke="#c084fc" stroke-width="2"></polygon>
+<polygon fill="#fbcfe8" points="36,20 42,13 46,19"></polygon>
+<polygon fill="#f472b6" points="66,22 58,9 51,20" stroke="#c084fc" stroke-width="2"></polygon>
+<polygon fill="#fbcfe8" points="64,20 58,13 54,19"></polygon>
+<!-- Kitty Head & Body -->
+<circle cx="50" cy="32" fill="url(#kittyGrad)" r="18" stroke="#c084fc" stroke-width="2.5"></circle>
+<!-- Cyber Headband / Ethernet Antennas -->
+<rect fill="#8b5cf6" height="3" rx="1.5" width="22" x="39" y="22"></rect>
+<circle cx="50" cy="23.5" fill="#38bdf8" r="2.5"></circle>
+<!-- Cute Eyes -->
+<circle cx="43" cy="33" fill="#4c1d95" r="3.2"></circle>
+<circle cx="42" cy="32" fill="#ffffff" r="1.2"></circle>
+<circle cx="57" cy="33" fill="#4c1d95" r="3.2"></circle>
+<circle cx="56" cy="32" fill="#ffffff" r="1.2"></circle>
+<!-- Pink Blushes -->
+<circle cx="39" cy="38" fill="#f472b6" opacity="0.75" r="2.5"></circle>
+<circle cx="61" cy="38" fill="#f472b6" opacity="0.75" r="2.5"></circle>
+<!-- Kitty Mouth :3 -->
+<path d="M 47 37 Q 50 39 50 36 Q 50 39 53 37" fill="none" stroke="#4c1d95" stroke-linecap="round" stroke-width="1.8"></path>
+<!-- Waving Kitty Paw -->
+<g class="animate-paw">
+<ellipse cx="32" cy="45" fill="#ffffff" rx="4.5" ry="3.5" stroke="#c084fc" stroke-width="2"></ellipse>
+<circle cx="32" cy="45" fill="#f472b6" r="1.5"></circle>
+</g>
+</svg>
+</div>
+<span class="font-label-sm text-[10px] font-bold text-violet-700/85 tracking-widest uppercase bg-white/75 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-violet-200/70 shadow-xs group-hover/mascot:border-violet-300">Bit-Kitty</span>
+</div>
+<!-- 4. Kawaii Mascot: Ping-Penguin (Bottom Left on Auroral Glow Trail) -->
+<div class="animate-mascot-penguin pointer-events-auto absolute bottom-[10%] left-[5%] sm:left-[10%] lg:left-[14%] flex flex-col items-center select-none opacity-90 hover:opacity-100 transition-opacity cursor-pointer group/mascot z-20" data-mascot="pingpenguin" id="mascot-pingpenguin" role="button" tabindex="0" title="Click Ping-Penguin! ⚡">
+<div class="cheer-4 mb-1 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-sky-200 shadow-md text-[10px] font-bold text-sky-700 flex items-center gap-1 transition-all duration-300 group-hover/mascot:border-sky-400 group-hover/mascot:shadow-sky-300/50">
+<span class="bubble-text">Ping: 0ms ⚡</span>
+<span class="hidden group-hover/mascot:inline-block text-[9px] text-sky-500 font-normal">Ping me! 🐧</span>
+</div>
+<div class="relative w-26 h-26 flex items-center justify-center filter drop-shadow-[0_10px_22px_rgba(56,189,248,0.22)] interactive-mascot-card mascot-body">
+<!-- Aurora Ice Surf Glow -->
+<div class="absolute -bottom-1 w-24 h-4 bg-gradient-to-r from-sky-400/40 via-teal-300/50 to-purple-300/30 rounded-full blur-sm group-hover/mascot:scale-125"></div>
+<svg class="w-22 h-24 relative z-10 animate-penguin-slide" fill="none" viewbox="0 0 90 95" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="pengBody" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#38bdf8"></stop>
+<stop offset="100%" stop-color="#0284c7"></stop>
+</lineargradient>
+</defs>
+<!-- Radar Headphone Band -->
+<path d="M 26 38 C 26 18 64 18 64 38" fill="none" stroke="#a855f7" stroke-linecap="round" stroke-width="4"></path>
+<!-- Little Radar Antenna on headphone -->
+<line stroke="#a855f7" stroke-linecap="round" stroke-width="2.5" x1="45" x2="45" y1="21" y2="12"></line>
+<circle cx="45" cy="11" fill="#ec4899" r="3.5"></circle>
+<!-- Earcups -->
+<rect fill="#ec4899" height="13" rx="4" width="7" x="22" y="33"></rect>
+<rect fill="#ec4899" height="13" rx="4" width="7" x="61" y="33"></rect>
+<!-- Penguin Chubby Body -->
+<ellipse cx="45" cy="54" fill="url(#pengBody)" rx="22" ry="26"></ellipse>
+<!-- White Belly -->
+<ellipse cx="45" cy="58" fill="#ffffff" rx="14" ry="19"></ellipse>
+<!-- Cute Eyes -->
+<circle cx="39" cy="47" fill="#0f172a" r="3.2"></circle>
+<circle cx="38" cy="45.5" fill="#ffffff" r="1.2"></circle>
+<circle cx="51" cy="47" fill="#0f172a" r="3.2"></circle>
+<circle cx="50" cy="45.5" fill="#ffffff" r="1.2"></circle>
+<!-- Golden Cyber Beak -->
+<polygon fill="#fbbf24" points="45,51 40,55 50,55" stroke="#f59e0b" stroke-width="1"></polygon>
+<!-- Pink Blushes -->
+<ellipse cx="34" cy="53" fill="#f472b6" opacity="0.8" rx="2.5" ry="1.5"></ellipse>
+<ellipse cx="56" cy="53" fill="#f472b6" opacity="0.8" rx="2.5" ry="1.5"></ellipse>
+<!-- Tiny Penguin Flippers -->
+<ellipse cx="23" cy="56" fill="#0284c7" rx="4" ry="9"></ellipse>
+<ellipse cx="67" cy="56" fill="#0284c7" rx="4" ry="9"></ellipse>
+<!-- Little Orange Feet -->
+<ellipse cx="38" cy="79" fill="#f59e0b" rx="5" ry="2.5"></ellipse>
+<ellipse cx="52" cy="79" fill="#f59e0b" rx="5" ry="2.5"></ellipse>
+</svg>
+</div>
+<span class="mt-1 font-label-sm text-[10px] font-bold text-sky-700/85 tracking-widest uppercase bg-white/75 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-sky-200/70 shadow-xs group-hover/mascot:border-sky-300">Ping-Penguin</span>
+</div>
+<!-- 5. Kawaii Mascot: Cookie-Key (Top Right with Fairy Wings & Glitter) -->
+<div class="animate-mascot-key pointer-events-auto absolute top-[11%] right-[6%] sm:right-[11%] lg:right-[14%] flex flex-col items-center select-none opacity-90 hover:opacity-100 transition-opacity cursor-pointer group/mascot z-20" data-mascot="cookiekey" id="mascot-cookiekey" role="button" tabindex="0" title="Click Cookie-Key! 🗝️">
+<div class="cheer-5 mb-1 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-amber-200 shadow-md text-[10px] font-bold text-amber-700 flex items-center gap-1 transition-all duration-300 group-hover/mascot:border-amber-400 group-hover/mascot:shadow-amber-300/50">
+<span class="bubble-text">Passkey Ready! 🗝️</span>
+<span class="hidden group-hover/mascot:inline-block text-[9px] text-amber-500 font-normal">Unlock! ✨</span>
+</div>
+<div class="relative w-26 h-26 flex items-center justify-center filter drop-shadow-[0_10px_22px_rgba(251,191,36,0.3)] interactive-mascot-card mascot-body">
+<!-- Glitter Aura -->
+<div class="absolute inset-2 bg-gradient-to-tr from-amber-300/35 via-pink-300/30 to-purple-300/30 rounded-full blur-lg transition-all group-hover/mascot:scale-125"></div>
+<svg class="w-24 h-24 relative z-10" fill="none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="goldKeyGrad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#fef08a"></stop>
+<stop offset="50%" stop-color="#fde047"></stop>
+<stop offset="100%" stop-color="#eab308"></stop>
+</lineargradient>
+</defs>
+<!-- Fluttering Fairy Wings -->
+<g class="animate-wing-l">
+<path d="M 36 40 C 14 26 16 52 35 48 Z" fill="#93c5fd" opacity="0.65" stroke="#60a5fa" stroke-width="1.5"></path>
+<path d="M 34 47 C 18 42 22 62 36 53 Z" fill="#c084fc" opacity="0.55" stroke="#a855f7" stroke-width="1.2"></path>
+</g>
+<g class="animate-wing-r">
+<path d="M 64 40 C 86 26 84 52 65 48 Z" fill="#93c5fd" opacity="0.65" stroke="#60a5fa" stroke-width="1.5"></path>
+<path d="M 66 47 C 82 42 78 62 64 53 Z" fill="#c084fc" opacity="0.55" stroke="#a855f7" stroke-width="1.2"></path>
+</g>
+<!-- Golden Key Stem & Teeth -->
+<path d="M 50 48 L 50 78 M 50 66 L 58 66 M 50 74 L 59 74" fill="none" stroke="url(#goldKeyGrad)" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"></path>
+<!-- Heart-Shaped Key Bow / Head -->
+<path d="M 50 20 C 44 14 36 14 32 20 C 26 28 32 38 50 50 C 68 38 74 28 68 20 C 64 14 56 14 50 20 Z" fill="url(#goldKeyGrad)" stroke="#ca8a04" stroke-width="2.5"></path>
+<!-- Inner Cute Sparkle / Face on Key -->
+<circle cx="44" cy="27" fill="#713f12" r="2.5"></circle>
+<circle cx="43.2" cy="26" fill="#ffffff" r="0.9"></circle>
+<circle cx="56" cy="27" fill="#713f12" r="2.5"></circle>
+<circle cx="55.2" cy="26" fill="#ffffff" r="0.9"></circle>
+<!-- Rosy Cheeks -->
+<ellipse cx="40" cy="32" fill="#f43f5e" opacity="0.7" rx="2.5" ry="1.5"></ellipse>
+<ellipse cx="60" cy="32" fill="#f43f5e" opacity="0.7" rx="2.5" ry="1.5"></ellipse>
+<!-- Smile -->
+<path d="M 48 31 Q 50 34 52 31" fill="none" stroke="#713f12" stroke-linecap="round" stroke-width="1.5"></path>
+<!-- Sparkle Highlights -->
+<polygon fill="#ffffff" points="63,16 64,19 67,20 64,21 63,24 62,21 59,20 62,19"></polygon>
+</svg>
+</div>
+<span class="font-label-sm text-[10px] font-bold text-amber-700/85 tracking-widest uppercase bg-white/75 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-amber-200/70 shadow-xs group-hover/mascot:border-amber-300">Cookie-Key</span>
+</div>
+</div>
+<!-- Centered Floating Glass Pearl Login Card -->
+<div class="relative z-10 w-full max-w-[460px] my-auto">
+<!-- Live Sensor Status Badge -->
+<div class="flex items-center justify-center mb-5">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-purple-200/80 shadow-sm text-slate-700">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide text-slate-700 uppercase">✨ Zero-Trust Protected</span>
+<span class="text-slate-300">•</span>
+<span class="font-label-sm text-label-sm text-purple-700 font-bold">RADAR-01</span>
+</div>
+</div>
+<!-- Card Container with Iridescent Rainbow / Prismatic Border Wrapper -->
+<div class="relative p-[1.5px] rounded-3xl bg-gradient-to-br from-violet-300/90 via-pink-200/80 to-cyan-200/90 shadow-2xl shadow-purple-500/10">
+<div class="relative rounded-[23px] bg-white/85 backdrop-blur-2xl p-7 sm:p-8 overflow-hidden shadow-inner">
+<!-- Subtle Glass Top Shimmer & Glow Highlight -->
+<div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/70 via-white/20 to-transparent"></div>
+<!-- Top Multi-Tone Cyber Gradient Bar -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-purple-600 via-pink-500 to-sky-400"></div>
+<!-- Subtle Glass Glow Accent -->
+<div class="pointer-events-none absolute -top-20 -right-20 w-44 h-44 rounded-full bg-purple-200/40 blur-2xl"></div>
+<div class="pointer-events-none absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-pink-100/50 blur-2xl"></div>
+<div class="relative z-10 space-y-5">
+<!-- Branding & Typography Header with Cute Shield & Virus Icon Badge -->
+<div class="flex flex-col items-center text-center space-y-2.5">
+<div class="relative group">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-50 via-white to-pink-50 border border-purple-200/80 flex items-center justify-center shadow-md shadow-purple-500/10 transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-primary text-[32px]">security</span>
+</div>
+<span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 border-2 border-white flex items-center justify-center text-white shadow-sm" title="Active Threat Neutralizer">
+<span class="material-symbols-outlined text-[13px]">pest_control</span>
+</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-center gap-2">
+<h1 class="font-headline-lg text-headline-lg text-slate-900 tracking-tight font-extrabold">Threat Netra</h1>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-50 text-pink-700 border border-pink-200/70 tracking-wider uppercase">v2.4</span>
+</div>
+<p class="font-body-sm text-body-sm text-slate-600 font-medium">Sign in with your local analyst account to access Threat Netra.</p>
+</div>
+</div>
+<!-- Sleek Tab Switcher: Direct Passkey vs Company Login -->
+<div class="p-1 rounded-2xl bg-purple-100/40 border border-purple-200/60 flex items-center gap-1 shadow-inner">
+<button class="flex-1 py-1.5 px-3 rounded-xl font-label-sm text-label-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-purple-700 shadow-sm border border-purple-200/60" id="tab-passkey" type="button">
+<span>✨ Direct Passkey</span>
+</button>
+<button class="flex-1 py-1.5 px-3 rounded-xl font-label-sm text-label-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-purple-700" id="tab-company" type="button">
+<span>🏢 Company Login</span>
+</button>
+</div>
+<!-- Form Panel 1: Direct Passkey (Default Active) -->
+<form class="space-y-4" id="login-form" onsubmit="event.preventDefault();">
+<!-- Email address Field -->
+<div class="space-y-1.5">
+<label class="block font-label-sm text-label-sm font-semibold text-slate-700" for="email">
+            Email address
+          </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-purple-400 text-xl pointer-events-none">mail</span>
+<input class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-50/70 border border-purple-100/90 text-slate-900 placeholder:text-slate-400 font-body-md text-body-md focus:bg-white focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-500/15 transition-all shadow-xs" id="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="block font-label-sm text-label-sm font-semibold text-slate-700" for="security-key">
+              Password
+            </label>
+<a class="font-label-sm text-label-sm text-purple-700 hover:text-pink-600 font-semibold transition-colors" href="#">
+              Forgot key?
+            </a>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-purple-400 text-xl pointer-events-none">key</span>
+<input class="w-full pl-11 pr-11 py-2.5 rounded-xl bg-slate-50/70 border border-purple-100/90 text-slate-900 placeholder:text-slate-400 font-mono text-body-sm focus:bg-white focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-500/15 transition-all shadow-xs" id="security-key" placeholder="Enter your password" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-3.5 text-slate-400 hover:text-purple-600 transition-colors flex items-center justify-center" id="toggle-key" type="button">
+<span class="material-symbols-outlined text-lg" id="eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Quick Hardware/Biometric Token Icons -->
+<div class="pt-0.5">
+<span class="block font-label-sm text-[10px] text-slate-400 uppercase tracking-wider mb-2 font-semibold text-center">Fast Biometric &amp; Hardware Tokens</span>
+<div class="grid grid-cols-3 gap-2">
+<button class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-slate-50/80 hover:bg-purple-50/80 border border-purple-100/70 hover:border-purple-300 text-slate-700 hover:text-purple-700 transition-all font-label-sm text-label-sm shadow-xs" title="Use FaceID / Windows Hello" type="button">
+<span class="material-symbols-outlined text-[17px] text-purple-600">face</span>
+<span class="text-[11px] font-semibold">FaceID</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-slate-50/80 hover:bg-purple-50/80 border border-purple-100/70 hover:border-purple-300 text-slate-700 hover:text-purple-700 transition-all font-label-sm text-label-sm shadow-xs" title="Touch Fingerprint Sensor" type="button">
+<span class="material-symbols-outlined text-[17px] text-pink-600">fingerprint</span>
+<span class="text-[11px] font-semibold">Touch</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-slate-50/80 hover:bg-purple-50/80 border border-purple-100/70 hover:border-purple-300 text-slate-700 hover:text-purple-700 transition-all font-label-sm text-label-sm shadow-xs" title="Insert YubiKey / Hardware Token" type="button">
+<span class="material-symbols-outlined text-[17px] text-sky-600">usb</span>
+<span class="text-[11px] font-semibold">YubiKey</span>
+</button>
+</div>
+</div>
+<!-- Remember Trusted Device Checkbox -->
+<div class="flex items-center justify-between pt-0.5">
+<label class="flex items-center gap-2 cursor-pointer select-none group">
+<input class="rounded border-purple-300 text-purple-600 focus:ring-purple-500/30" id="remember-me" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-slate-600 group-hover:text-slate-900 transition-colors">
+              Keep me signed in for 30 days
+            </span>
+</label>
+</div>
+<!-- Primary CTA Button (Energetic Purple/Pink Gradient) -->
+<button class="w-full py-3 px-6 rounded-xl text-white font-label-md text-label-md font-bold shadow-md shadow-purple-600/30 hover:shadow-lg hover:shadow-purple-600/40 hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #ec4899 100%);" type="submit">
+<span class="material-symbols-outlined text-[19px]">auto_awesome</span>
+<span>Sign in</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</form>
+<!-- Form Panel 2: Company Domain SSO (Toggleable) -->
+<form class="space-y-4 hidden" id="company-form" onsubmit="event.preventDefault();">
+<div class="space-y-1.5">
+<label class="block font-label-sm text-label-sm font-semibold text-slate-700" for="company-domain">
+            Company Domain
+          </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-purple-400 text-xl pointer-events-none">domain</span>
+<input class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-50/70 border border-purple-100/90 text-slate-900 placeholder:text-slate-400 font-body-md text-body-md focus:bg-white focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-500/15 transition-all shadow-xs" id="company-domain" placeholder="acme.threatnetra.com" required="" type="text"/>
+</div>
+<p class="text-[11px] text-slate-500">Enter your organization's verified security workspace subdomain.</p>
+</div>
+<button class="w-full py-3 px-6 rounded-xl text-white font-label-md text-label-md font-bold shadow-md shadow-purple-600/30 hover:shadow-lg hover:shadow-purple-600/40 hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #005479 0%, #7c3aed 60%, #ec4899 100%);" type="submit">
+<span class="material-symbols-outlined text-[19px]">vpn_key</span>
+<span>Continue to Enterprise SSO</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="flex items-center gap-3 py-0.5">
+<div class="h-px flex-1 bg-slate-200"></div>
+<span class="font-label-sm text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Or Connect Directly</span>
+<div class="h-px flex-1 bg-slate-200"></div>
+</div>
+<!-- Federated Enterprise Login Option (not configured) -->
+<button id="federated-login" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 hover:text-slate-900 font-label-sm text-label-sm font-semibold transition-all shadow-xs flex items-center justify-center gap-2.5 group" type="button">
+<div class="flex items-center -space-x-1 shrink-0">
+<span class="w-4 h-4 rounded-full bg-blue-500 flex items-center justify-center text-[9px] text-white font-bold ring-2 ring-white">O</span>
+<span class="w-4 h-4 rounded-full bg-sky-600 flex items-center justify-center text-[9px] text-white font-bold ring-2 ring-white">M</span>
+<svg aria-hidden="true" class="w-4 h-4 ring-2 ring-white rounded-full bg-white shrink-0" viewbox="0 0 24 24">
+<path d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.54-5.17 3.54-8.97z" fill="#4285F4"></path>
+<path d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96h-3.98v3.14C3.535 21.3 7.615 24 12.255 24z" fill="#34A853"></path>
+<path d="M5.535 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62h-3.98C.545 8.64 0 10.76 0 12s.545 3.36 1.555 5.38l3.98-3.14z" fill="#FBBC05"></path>
+<path d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0 7.615 0 3.535 2.7 1.555 6.62l3.98 3.14c.95-2.85 3.6-4.96 6.72-4.96z" fill="#EA4335"></path>
+</svg>
+</div>
+<span>Sign in with Company SSO (Okta, Azure AD, Google)</span>
+</button>
+<!-- Footer Links -->
+<div class="pt-1.5 text-center text-[12px] text-slate-500 font-medium space-y-1">
+<p>First use creates the one local analyst account.</p>
+<div class="flex items-center justify-center gap-2 text-[10px] text-slate-400 pt-0.5">
+<span>Local authentication</span>
+<span>•</span>
+<span>Ctrl Cuties · Avishkar'26</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const toggleBtn = document.getElementById('toggle-key');
+    const keyInput = document.getElementById('security-key');
+    const eyeIcon = document.getElementById('eye-icon');
+
+    if (toggleBtn && keyInput && eyeIcon) {
+      toggleBtn.addEventListener('click', function () {
+        const isPassword = keyInput.getAttribute('type') === 'password';
+        keyInput.setAttribute('type', isPassword ? 'text' : 'password');
+        eyeIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+    }
+
+    // Tab Switcher Logic between Direct Passkey and Company Login
+    const tabPasskey = document.getElementById('tab-passkey');
+    const tabCompany = document.getElementById('tab-company');
+    const formPasskey = document.getElementById('login-form');
+    const formCompany = document.getElementById('company-form');
+
+    if (tabPasskey && tabCompany && formPasskey && formCompany) {
+      tabPasskey.addEventListener('click', () => {
+        tabPasskey.className = 'flex-1 py-1.5 px-3 rounded-xl font-label-sm text-label-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-purple-700 shadow-sm border border-purple-200/60';
+        tabCompany.className = 'flex-1 py-1.5 px-3 rounded-xl font-label-sm text-label-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-purple-700';
+        formPasskey.classList.remove('hidden');
+        formCompany.classList.add('hidden');
+      });
+
+      tabCompany.addEventListener('click', () => {
+        tabCompany.className = 'flex-1 py-1.5 px-3 rounded-xl font-label-sm text-label-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-purple-700 shadow-sm border border-purple-200/60';
+        tabPasskey.className = 'flex-1 py-1.5 px-3 rounded-xl font-label-sm text-label-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-purple-700';
+        formCompany.classList.remove('hidden');
+        formPasskey.classList.add('hidden');
+      });
+    }
+
+    // Playful interactive mouse-following aura in background
+    const mouseTrail = document.getElementById('mouse-trail');
+    if (mouseTrail) {
+      window.addEventListener('mousemove', function (e) {
+        mouseTrail.style.left = e.clientX + 'px';
+        mouseTrail.style.top = e.clientY + 'px';
+      });
+    }
+
+    // ==================== CUTE MASCOT INTERACTIVE REACTIONS ====================
+    // Web Audio Synthesizer for unique adorable mascot sound effects
+    let audioCtx = null;
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playMascotChime(type) {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const presets = {
+          bitkitty: [
+            { f: 587.33, d: 0.1, t: 'triangle' }, // D5
+            { f: 783.99, d: 0.12, t: 'sine' },     // G5
+            { f: 1046.50, d: 0.22, t: 'sine' }    // C6 meow chirp
+          ],
+          cookiekey: [
+            { f: 880.00, d: 0.08, t: 'sine' },    // A5
+            { f: 1174.66, d: 0.1, t: 'sine' },    // D6
+            { f: 1396.91, d: 0.25, t: 'triangle' } // F6 sparkle chime
+          ],
+          aegis: [
+            { f: 440.00, d: 0.09, t: 'triangle' }, // A4
+            { f: 659.25, d: 0.12, t: 'sine' },     // E5
+            { f: 880.00, d: 0.25, t: 'sine' }      // A5 shield resonate
+          ],
+          bytebug: [
+            { f: 659.25, d: 0.07, t: 'sine' },    // E5
+            { f: 987.77, d: 0.08, t: 'triangle' },// B5
+            { f: 1318.51, d: 0.18, t: 'sine' }    // E6 cute pop
+          ],
+          pingpenguin: [
+            { f: 523.25, d: 0.07, t: 'sine' },    // C5
+            { f: 1046.50, d: 0.15, t: 'sine' },   // C6 radar sonar ping
+            { f: 1567.98, d: 0.22, t: 'sine' }    // G6 high ping
+          ]
+        };
+
+        const notes = presets[type] || presets.aegis;
+        let noteTime = now;
+
+        notes.forEach(note => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = note.t || 'sine';
+          osc.frequency.setValueAtTime(note.f, noteTime);
+
+          gain.gain.setValueAtTime(0.001, noteTime);
+          gain.gain.exponentialRampToValueAtTime(0.18, noteTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, noteTime + note.d);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(noteTime);
+          osc.stop(noteTime + note.d + 0.05);
+
+          noteTime += note.d * 0.7;
+        });
+      } catch (err) {
+        // Audio might fail if policy blocks, fail silently
+      }
+    }
+
+    // Mascots dialogue quote cycle & reaction data
+    const mascotData = {
+      bitkitty: {
+        quotes: [
+          "Purr! Zero malware detected! 🐾",
+          "Sniffing packets... all clean! 🐱",
+          "Firewall nap time~ 💤",
+          "Purr-fect encryption! 💖",
+          "Paws on keyboards, SOC on duty! 🐾"
+        ],
+        xp: ["+50 SOC XP! 🐾", "+100 Cutie XP! 🐱", "+75 Packet Purr! ✨"],
+        particles: ["🐾", "💖", "✨", "☁️", "🌸"],
+        index: 0
+      },
+      cookiekey: {
+        quotes: [
+          "FIDO2 token validated! 🗝️",
+          "Sweet & secure cookies only! 🍪",
+          "Passkey unlocked with love! ✨",
+          "No unauthorized entry! 🛡️",
+          "Zero phishing allowed! 🍬"
+        ],
+        xp: ["+100 Passkey XP! 🗝️", "+80 Vault Boost! 🍪", "+120 Golden Auth! ✨"],
+        particles: ["🗝️", "🍪", "✨", "💛", "⭐"],
+        index: 0
+      },
+      aegis: {
+        quotes: [
+          "Aegis shield power 100%! 🛡️",
+          "Deflecting bad packets! ✨",
+          "You're safe with me! 🌸",
+          "SOC alert cleared! 💖",
+          "Zero-Trust perimeter holding! ⚔️"
+        ],
+        xp: ["+50 Defense XP! 🛡️", "+100 Aegis Aura! 🌸", "+60 Threat Deflect! ✨"],
+        particles: ["🛡️", "✨", "🌸", "💜", "⭐"],
+        index: 0
+      },
+      bytebug: {
+        quotes: [
+          "I'm a good bug, pinky promise! 🐞",
+          "Squashed all the nasty bugs! 🌸",
+          "Bytes of happiness! 🎀",
+          "Zero vulnerabilities! ⚡",
+          "Patch deployed with hugs! 💕"
+        ],
+        xp: ["+50 Bug Bounty XP! 🐞", "+90 Patch Power! 🌸", "+100 Clean Code! 🎀"],
+        particles: ["🐞", "🎀", "🌸", "⚡", "💕"],
+        index: 0
+      },
+      pingpenguin: {
+        quotes: [
+          "Ping: 0.1ms! Super fast! ⚡",
+          "Packet returned in record time! 🐧",
+          "Ice-cold latency! 🎧",
+          "All nodes responding! 🌐",
+          "Zero jitter detected! ❄️"
+        ],
+        xp: ["+50 Low-Latency XP! ⚡", "+80 Ice-Ping! 🐧", "+110 Turbo Routing! ❄️"],
+        particles: ["⚡", "🐧", "❄️", "🎧", "🌐"],
+        index: 0
+      }
+    };
+
+    // Helper to spawn cute bursting particles and floating XP popup
+    function triggerCelebration(container, type, clickEvent) {
+      const rect = container.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      const info = mascotData[type] || mascotData.aegis;
+
+      // 1. Particle Burst (6-8 mini emojis)
+      const count = 7;
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'burst-particle text-lg select-none';
+        const symbol = info.particles[i % info.particles.length];
+        particle.textContent = symbol;
+
+        // Random trajectory radiating outward
+        const angle = (Math.PI * 2 / count) * i + (Math.random() * 0.4 - 0.2);
+        const distance = 45 + Math.random() * 55;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        const tr = (Math.random() * 90 - 45) + 'deg';
+
+        particle.style.left = centerX + 'px';
+        particle.style.top = centerY + 'px';
+        particle.style.setProperty('--tx', `${tx}px`);
+        particle.style.setProperty('--ty', `${ty}px`);
+        particle.style.setProperty('--tr', tr);
+
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 900);
+      }
+
+      // 2. Rising Gamified XP Popup
+      const xpPopup = document.createElement('div');
+      xpPopup.className = 'xp-popup px-3 py-1 rounded-full bg-slate-900/90 text-white font-mono text-[11px] font-bold shadow-lg border border-purple-400/50 backdrop-blur-md select-none flex items-center gap-1';
+      const randomXP = info.xp[Math.floor(Math.random() * info.xp.length)];
+      xpPopup.innerHTML = `<span class="text-pink-400 font-extrabold">✦</span> <span>${randomXP}</span>`;
+      xpPopup.style.left = centerX + 'px';
+      xpPopup.style.top = (centerY - 10) + 'px';
+
+      document.body.appendChild(xpPopup);
+      setTimeout(() => xpPopup.remove(), 1150);
+    }
+
+    // Attach click and keyboard listeners to each mascot
+    const mascotElements = document.querySelectorAll('[data-mascot]');
+    mascotElements.forEach(mascot => {
+      const type = mascot.getAttribute('data-mascot');
+
+      function handleMascotInteraction(e) {
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.type === 'keydown') e.preventDefault();
+
+        // 1. Play sound chime
+        playMascotChime(type);
+
+        // 2. Trigger mascot squish / boing animation
+        const body = mascot.querySelector('.mascot-body');
+        if (body) {
+          body.classList.remove('mascot-squish-active');
+          void body.offsetWidth; // Force reflow
+          body.classList.add('mascot-squish-active');
+          setTimeout(() => body.classList.remove('mascot-squish-active'), 700);
+        }
+
+        // 3. Cycle dialogue speech bubble text
+        const bubbleText = mascot.querySelector('.bubble-text');
+        if (bubbleText && mascotData[type]) {
+          const info = mascotData[type];
+          info.index = (info.index + 1) % info.quotes.length;
+          bubbleText.textContent = info.quotes[info.index];
+
+          // Gentle pop on the speech bubble
+          const bubble = bubbleText.parentElement;
+          if (bubble) {
+            bubble.style.transform = 'scale(1.15)';
+            setTimeout(() => { bubble.style.transform = ''; }, 200);
+          }
+        }
+
+        // 4. Trigger particle burst and XP floater
+        triggerCelebration(mascot, type, e);
+      }
+
+      mascot.addEventListener('click', handleMascotInteraction);
+      mascot.addEventListener('keydown', handleMascotInteraction);
+    });
+  })();
+</script></main><script>
+(() => {
+  const form = document.getElementById('login-form');
+  const email = document.getElementById('email');
+  const password = document.getElementById('security-key');
+  const remember = document.getElementById('remember-me');
+  const title = document.querySelector('#login-form')?.parentElement?.querySelector('h1');
+  const intro = document.querySelector('#login-form')?.parentElement?.querySelector('p');
+  const passwordLabel = document.querySelector('label[for="security-key"]');
+  const submitLabel = form?.querySelector('button[type="submit"] span:nth-child(2)');
+  const feedback = document.createElement('p');
+  feedback.id = 'auth-feedback';
+  feedback.setAttribute('role', 'status');
+  feedback.setAttribute('aria-live', 'polite');
+  feedback.className = 'hidden text-sm font-medium';
+  form?.prepend(feedback);
+
+  function showFeedback(text, error = false) {
+    feedback.textContent = text;
+    feedback.className = `text-sm font-medium ${error ? 'text-red-700' : 'text-slate-600'}`;
+  }
+
+  async function initialize() {
+    if (!form) return;
+    try {
+      const response = await fetch('/api/v1/auth/status', { credentials: 'include' });
+      const state = await response.json();
+      if (!response.ok) throw new Error(state.detail || 'Could not check local account setup.');
+      const setupRequired = !state.account_configured;
+      const accountNotice = document.querySelector('body > div[role="status"]');
+      if (accountNotice) accountNotice.textContent = setupRequired ? 'LOCAL ACCOUNT · Setup required' : 'LOCAL ACCOUNT · Sign-in required';
+      if (title) title.textContent = setupRequired ? 'Set up Threat Netra' : 'Sign in to Threat Netra';
+      if (intro) intro.textContent = setupRequired
+        ? 'Create the local analyst account. This account can be created only once.'
+        : 'Use your local analyst account to access the threat intelligence workspace.';
+      if (passwordLabel) passwordLabel.textContent = setupRequired ? 'Create a password' : 'Password';
+      if (password) {
+        password.autocomplete = setupRequired ? 'new-password' : 'current-password';
+        password.minLength = 12;
+      }
+      if (submitLabel) submitLabel.textContent = setupRequired ? 'Create account' : 'Sign in';
+      const rememberLabel = document.querySelector('label[for="remember-me"] span');
+      if (rememberLabel) rememberLabel.textContent = 'Keep me signed in for 30 days';
+      if (setupRequired) {
+        const confirm = document.createElement('input');
+        confirm.id = 'confirm-password';
+        confirm.type = 'password';
+        confirm.autocomplete = 'new-password';
+        confirm.required = true;
+        confirm.minLength = 12;
+        confirm.placeholder = 'Re-enter your password';
+        confirm.setAttribute('aria-label', 'Confirm password');
+        confirm.className = password.className;
+        const confirmWrap = document.createElement('div');
+        confirmWrap.className = 'space-y-1.5';
+        const label = document.createElement('label');
+        label.htmlFor = confirm.id;
+        label.textContent = 'Confirm password';
+        label.className = 'block font-label-sm text-label-sm font-semibold text-slate-700';
+        confirmWrap.append(label, confirm);
+        password.closest('.space-y-1.5')?.after(confirmWrap);
+      }
+      form.dataset.setupRequired = String(setupRequired);
+    } catch (error) {
+      showFeedback(`Cannot connect to the local API: ${error.message}`, true);
+    }
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const setupRequired = form.dataset.setupRequired === 'true';
+    const confirm = document.getElementById('confirm-password');
+    if (setupRequired && password.value !== confirm?.value) {
+      showFeedback('The passwords do not match.', true);
+      return;
+    }
+    const button = form.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    showFeedback(setupRequired ? 'Creating the local account…' : 'Signing in…');
+    try {
+      const response = await fetch(`/api/v1/auth/${setupRequired ? 'setup' : 'login'}`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.value, password: password.value, remember: Boolean(remember?.checked) })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const detail = Array.isArray(result.detail) ? result.detail.map((item) => item.msg).join(' ') : result.detail;
+        throw new Error(detail || `Request failed (${response.status}).`);
+      }
+      location.replace('../dashboard/code.html');
+    } catch (error) {
+      showFeedback(error.message, true);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
+  initialize();
+})();
+</script></body></html>
